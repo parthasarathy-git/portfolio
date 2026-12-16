@@ -10,7 +10,7 @@ export const profile = {
   email: "parthasarathyvenkidusamym@gmail.com",
   github: "https://github.com/parthasarathy-git",
   linkedin: "https://www.linkedin.com/in/parthasarathyyy-m/",
-  resume: "/Parthasarathy_Venkidusamy.pdf",
+  resume: "./Parthasarathy_Venkidusamy.pdf",
 };
 
 export const experience = {

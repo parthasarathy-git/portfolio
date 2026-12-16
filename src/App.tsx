@@ -29,8 +29,8 @@ function Section({ id, cmd, children }: { id: string; cmd: string; children: Rea
   );
 }
 
-const A = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a href={href} target="_blank" rel="noreferrer" className="text-sky underline decoration-line underline-offset-4 hover:decoration-sky">
+const A = ({ href, children, download }: { href: string; children: ReactNode; download?: boolean }) => (
+  <a href={href} download={download} target="_blank" rel="noreferrer" className="text-sky underline decoration-line underline-offset-4 hover:decoration-sky">
     {children}
   </a>
 );
@@ -78,7 +78,7 @@ export default function App() {
               <A href={profile.github}>github</A>
               <A href={profile.linkedin}>linkedin</A>
               <A href={`mailto:${profile.email}`}>email</A>
-              <A href={profile.resume}>resume.pdf</A>
+              <A href={profile.resume} download>resume.pdf</A>
             </p>
             <p className="mt-6">
               <span className="text-amber">$ </span>
