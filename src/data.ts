@@ -1,27 +1,34 @@
 // Edit this file to update the site. Every claim here comes from the resume.
 export const profile = {
-  name: "Parthasarathy M",
-  role: "Software engineer",
-  focus: "AI agent systems and developer tools",
+  name: "Parthasarathy Venkidusamy M",
+  role: "Software Engineer",
+  focus: "AI Agent Systems | Developer Infrastructure",
   location: "Chennai, India",
+  phone: "+91 9786943349",
   summary:
-    "I build AI agent systems and developer tools in TypeScript. At Syncfusion I contribute to Boldcreate, an AI developer platform made up of a Tauri desktop app, a CLI, and a cloud agent, and I am a core developer of Syncfusion Code Studio.",
+    "Software Engineer with 2 years of experience specializing in AI agent systems, developer tooling, and TypeScript application development. I have contributed to production developer platforms at Syncfusion across desktop, CLI, and cloud environments, with a focus on agent orchestration, autonomous workflows, infrastructure optimization, and developer experience.",
   email: "parthasarathyvenkidusamym@gmail.com",
   github: "https://github.com/parthasarathy-git",
   linkedin: "https://www.linkedin.com/in/parthasarathyyy-m/",
+  resume: "/Parthasarathy_Venkidusamy.pdf",
 };
 
 export const experience = {
-  title: "Software engineer",
+  title: "Software Engineer",
   company: "Syncfusion",
   period: "December 2024 to present",
   place: "Chennai, India",
   bullets: [
-    "Contribute to Boldcreate, an AI developer platform with a Tauri desktop app, a CLI, and a cloud agent.",
-    "Core developer of Syncfusion Code Studio, a customized VS Code-based development environment.",
-    "Built Multiple Model Context Protocol (MCP) servers that connect AI agents to external developer tools and services.",
+    "Contributed to Boldcreate, an AI-powered developer platform comprising a Tauri desktop application, CLI, and cloud agent.",
+    "Built an integrated terminal with local execution and remote cloud-agent sessions, including real-time output streaming.",
+    "Developed @-mention file referencing and configurable custom agents on a Pi Agent-based SDK.",
+    "Helped establish Agent Client Protocol (ACP) support for external agent clients such as Zed.",
+    "Optimized the agent harness to reduce model consumption costs by 30%.",
+    "Engineered an event-driven issue-resolution workflow using BoldDesk webhooks to analyze tickets, fix code, run tests, and create pull requests.",
+    "Core developer of Syncfusion Code Studio and a contributor to four MCP servers that connect AI agents to external developer tools.",
     "Built internal developer tools and VS Code extensions with Node.js and React.",
-    "Ran internal sessions on Spec-Driven Development, introducing OpenSpec and Spec Kit.",
+    "Contributed to CLI and desktop build and release pipelines and delivered features through bi-weekly releases.",
+    "Led internal knowledge-sharing on Spec-Driven Development with OpenSpec and Spec Kit.",
   ],
 };
 
@@ -40,25 +47,27 @@ export const projects: Project[] = [
   {
     id: "boldcreate",
     name: "boldcreate",
-    status: "in production at Syncfusion",
+    status: "production at Syncfusion",
     summary:
       "An AI-powered developer platform made up of a Tauri desktop application, a CLI, and a cloud agent.",
     role: "Contributor",
     built: [
-      "The integrated terminal in the desktop app, including remote terminal access through the cloud agent, with command execution and live output streaming.",
-      "@-mention file referencing in the chat interface, so users can attach project files as context inside a prompt.",
-      "Configurable custom agents on a Pi Agent-based SDK, each with its own system prompt, tools, and capabilities.",
-      "Helped establish the first Agent Client Protocol (ACP) integration, which exposes CLI agent capabilities to external clients such as Zed.",
-      "Contributed to the build and release pipelines for the CLI and desktop apps.",
+      "The integrated terminal, supporting local execution and remote terminal sessions through the cloud agent with live output streaming.",
+      "@-mention file referencing, allowing project files to provide contextual input directly from chat prompts.",
+      "Configurable custom agents with independent system prompts, tools, and capabilities.",
+      "Initial Agent Client Protocol (ACP) integration for external clients such as Zed.",
+      "Agent harness optimizations that reduced model consumption costs by 30%.",
+      "An autonomous issue-resolution flow that turns testing-team webhooks into analyzed fixes, validated tests, and pull requests.",
+      "CLI and desktop build and release pipeline improvements.",
     ],
-    stack: ["TypeScript", "Tauri", "Pi Agent SDK", "ACP", "CI/CD"],
+    stack: ["TypeScript", "Tauri", "Pi Agent SDK", "ACP", "MCP", "Webhooks", "CI/CD"],
   },
   {
-    id: "developer-tools",
-    name: "code-studio-and-mcp",
-    status: "in production at Syncfusion",
+    id: "code-studio",
+    name: "code-studio",
+    status: "production at Syncfusion",
     summary:
-      "Syncfusion Code Studio, a customized VS Code-based development environment, and the AI integrations and internal tooling around it.",
+      "A customized VS Code-based development environment and the AI integrations and internal tooling around it.",
     role: "Core developer",
     built: [
       "Four MCP servers, built with the MCP SDK, that connect AI agents to external developer tools and services.",
@@ -67,20 +76,6 @@ export const projects: Project[] = [
       "Internal sessions on Spec-Driven Development, covering OpenSpec and Spec Kit.",
     ],
     stack: ["TypeScript", "VS Code extensions", "MCP", "Node.js", "React.js"],
-  },
-  {
-    id: "relay",
-    name: "relay",
-    status: "in development",
-    summary:
-      "A desktop client for the OpenCode CLI. It gives terminal-based AI coding workflows a dedicated graphical interface, modeled on desktop clients such as Claude Code and Codex.",
-    role: "Sole developer",
-    built: [
-      "Building the whole application on my own, from architecture to UI.",
-      "A Tauri, React, and TypeScript app wrapped around the OpenCode CLI.",
-    ],
-    stack: ["TypeScript", "React.js", "Tauri", "OpenCode CLI"],
-    links: [{ label: "github.com/parthasarathy-git/relay", url: "https://github.com/parthasarathy-git/relay" }],
   },
   {
     id: "continue",
@@ -102,13 +97,14 @@ export const skills: [string, string][] = [
   ["languages", "TypeScript"],
   ["frontend and desktop", "React.js, Tauri"],
   ["backend", "Node.js"],
-  ["ai_agents", "Pi Agent SDK, custom agents, agent orchestration, agent workflows, MCP, ACP"],
-  ["dev_tools", "VS Code extension development, CLI development, Git, Linux"],
-  ["infrastructure", "CI/CD, build pipelines"],
+  ["ai_agents", "Pi Agent SDK, custom agents, agent orchestration, agent workflows, agent harness engineering, MCP, ACP, agent skills"],
+  ["dev_tools", "VS Code extension development, CLI development, MCP server development"],
+  ["infrastructure", "Webhooks, CI/CD, build pipelines, Git, Linux"],
 ];
 
 export const education = {
   degree: "B.E. Computer Science and Engineering",
   school: "Bannari Amman Institute of Technology",
   period: "2019 to 2023",
+  cgpa: "8.47 / 10",
 };

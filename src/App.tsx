@@ -78,6 +78,7 @@ export default function App() {
               <A href={profile.github}>github</A>
               <A href={profile.linkedin}>linkedin</A>
               <A href={`mailto:${profile.email}`}>email</A>
+              <A href={profile.resume}>resume.pdf</A>
             </p>
             <p className="mt-6">
               <span className="text-amber">$ </span>
@@ -171,7 +172,7 @@ export default function App() {
             <span className="text-amber">$ </span>cat education.txt
           </p>
           <p className="mt-1 text-sm">
-            {education.degree}, {education.school}, {education.period}
+            {education.degree}, {education.school}, {education.period}, CGPA {education.cgpa}
           </p>
         </Section>
 
@@ -180,6 +181,10 @@ export default function App() {
             The best way to reach me is email. I also read messages on LinkedIn.
           </p>
           <ul className="space-y-1">
+            <li>
+              <span className="text-dim">phone&nbsp;&nbsp;&nbsp;</span>
+              <A href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</A>
+            </li>
             <li>
               <span className="text-dim">email&nbsp;&nbsp;&nbsp;&nbsp;</span>
               <A href={`mailto:${profile.email}`}>{profile.email}</A>
