@@ -78,7 +78,6 @@ export default function App() {
               <A href={profile.github}>github</A>
               <A href={profile.linkedin}>linkedin</A>
               <A href={`mailto:${profile.email}`}>email</A>
-              <A href={profile.resume} download>resume.pdf</A>
             </p>
             <p className="mt-6">
               <span className="text-amber">$ </span>
