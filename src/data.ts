@@ -2,7 +2,7 @@
 export const profile = {
   name: "Parthasarathy Venkidusamy M",
   role: "Software Engineer",
-  focus: "AI Agent Systems | Developer Infrastructure",
+  focus: "AI agent systems and developer infrastructure",
   location: "Chennai, India",
   phone: "+91 9786943349",
   summary:
@@ -13,28 +13,45 @@ export const profile = {
   resume: "./Parthasarathy_Venkidusamy.pdf",
 };
 
-export const experience = {
+export type Note = { figure: string; label: string };
+
+export const experience: {
+  title: string;
+  company: string;
+  period: string;
+  place: string;
+  groups: { title: string; story: string; note?: Note }[];
+} = {
   title: "Software Engineer",
   company: "Syncfusion",
   period: "December 2024 to present",
   place: "Chennai, India",
-  bullets: [
-    "Contributed to Boldcreate, an AI-powered developer platform comprising a Tauri desktop application, CLI, and cloud agent.",
-    "Built an integrated terminal with local execution and remote cloud-agent sessions, including real-time output streaming.",
-    "Developed @-mention file referencing and configurable custom agents on a Pi Agent-based SDK.",
-    "Helped establish Agent Client Protocol (ACP) support for external agent clients such as Zed.",
-    "Optimized the agent harness to reduce model consumption costs by 30%.",
-    "Engineered an event-driven issue-resolution workflow using BoldDesk webhooks to analyze tickets, fix code, run tests, and create pull requests.",
-    "Core developer of Syncfusion Code Studio and a contributor to four MCP servers that connect AI agents to external developer tools.",
-    "Built internal developer tools and VS Code extensions with Node.js and React.",
-    "Contributed to CLI and desktop build and release pipelines and delivered features through bi-weekly releases.",
-    "Led internal knowledge-sharing on Spec-Driven Development with OpenSpec and Spec Kit.",
+  groups: [
+    {
+      title: "Boldcreate agent platform",
+      story:
+        "Boldcreate is Syncfusion's AI developer platform: a Tauri desktop app, a CLI and a cloud agent. I built its integrated terminal, which runs commands locally or in remote cloud-agent sessions and streams the output live, along with @-mention file references and configurable custom agents on the Pi Agent SDK. I helped add Agent Client Protocol support so external clients like Zed can work with our agents, and I tuned the agent harness to cut model consumption costs by 30%. I also built the event-driven issue-resolution workflow: a BoldDesk webhook arrives, and an agent analyzes the ticket, fixes the code, runs the tests and opens a pull request.",
+      note: { figure: "−30%", label: "model consumption cost after harness work" },
+    },
+    {
+      title: "Code Studio and developer tools",
+      story:
+        "I'm a core developer of Syncfusion Code Studio, a customized VS Code-based development environment. I contributed to four MCP servers that connect AI agents to external developer tools, and I built internal developer tools and VS Code extensions with Node.js and React.",
+      note: { figure: "4", label: "MCP servers connecting agents to developer tools" },
+    },
+    {
+      title: "Delivery and knowledge sharing",
+      story:
+        "I work on the CLI and desktop build and release pipelines and ship features in bi-weekly releases. I also led internal sessions on Spec-Driven Development with OpenSpec and Spec Kit.",
+      note: { figure: "2 wk", label: "release cadence for CLI and desktop" },
+    },
   ],
 };
 
 export type Project = {
   id: string;
   name: string;
+  title: string;
   status: string;
   summary: string;
   role: string;
@@ -47,6 +64,7 @@ export const projects: Project[] = [
   {
     id: "boldcreate",
     name: "boldcreate",
+    title: "Boldcreate",
     status: "production at Syncfusion",
     summary:
       "An AI-powered developer platform made up of a Tauri desktop application, a CLI, and a cloud agent.",
@@ -65,6 +83,7 @@ export const projects: Project[] = [
   {
     id: "code-studio",
     name: "code-studio",
+    title: "Syncfusion Code Studio",
     status: "production at Syncfusion",
     summary:
       "A customized VS Code-based development environment and the AI integrations and internal tooling around it.",
@@ -80,6 +99,7 @@ export const projects: Project[] = [
   {
     id: "continue",
     name: "continue-openrouter",
+    title: "OpenRouter for Continue",
     status: "merged, released in v1.42.0",
     summary:
       "An open-source contribution to Continue, an open-source AI coding assistant: OpenRouter support as a model provider.",
@@ -94,12 +114,12 @@ export const projects: Project[] = [
 ];
 
 export const skills: [string, string][] = [
-  ["languages", "TypeScript"],
-  ["frontend and desktop", "React.js, Tauri"],
-  ["backend", "Node.js"],
-  ["ai_agents", "Pi Agent SDK, custom agents, agent orchestration, agent workflows, agent harness engineering, MCP, ACP, agent skills"],
-  ["dev_tools", "VS Code extension development, CLI development, MCP server development"],
-  ["infrastructure", "Webhooks, CI/CD, build pipelines, Git, Linux"],
+  ["Languages", "TypeScript"],
+  ["Frontend and desktop", "React.js, Tauri"],
+  ["Backend", "Node.js"],
+  ["AI agents", "Pi Agent SDK, custom agents, agent orchestration, agent workflows, agent harness engineering, MCP, ACP, agent skills"],
+  ["Developer tools", "VS Code extension development, CLI development, MCP server development"],
+  ["Infrastructure", "Webhooks, CI/CD, build pipelines, Git, Linux"],
 ];
 
 export const education = {
