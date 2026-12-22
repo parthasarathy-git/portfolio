@@ -258,6 +258,14 @@ export default function App() {
               >
                 GitHub
               </a>
+              <a
+                href={profile.resume}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-12 items-center rounded-[10px] border border-line bg-sheet px-6 font-medium transition-[background-color,transform] duration-150 ease-out hover:bg-tint active:scale-[0.98]"
+              >
+                Resume
+              </a>
             </div>
           </div>
           <dl className="enter enter-2 divide-y divide-line border-y border-line">
@@ -386,6 +394,10 @@ export default function App() {
             <dt className="text-dim">LinkedIn</dt>
             <dd>
               <Ext href={profile.linkedin}>parthasarathyyy-m</Ext>
+            </dd>
+            <dt className="text-dim">Resume</dt>
+            <dd>
+              <Ext href={profile.resume}>Open the PDF</Ext>
             </dd>
           </dl>
         </Section>
