@@ -2,11 +2,11 @@
 export const profile = {
   name: "Parthasarathy Venkidusamy M",
   role: "Software Engineer",
-  focus: "AI agent systems and developer infrastructure",
+  focus: "AI agent systems and developer tools",
   location: "Chennai, India",
   phone: "+91 9786943349",
   summary:
-    "Software Engineer with 2 years of experience specializing in AI agent systems, developer tooling, and TypeScript application development. I have contributed to production developer platforms at Syncfusion across desktop, CLI, and cloud environments, with a focus on agent orchestration, autonomous workflows, infrastructure optimization, and developer experience.",
+    "Software Engineer with 2 years of experience building AI agent systems and developer tools in TypeScript. I built an autonomous agent pipeline that resolves 30–40 QA tickets a day, with about 80% of its pull requests merged the same day, and cut LLM costs by 30%.",
   email: "parthasarathyvenkidusamym@gmail.com",
   github: "https://github.com/parxtaa",
   linkedin: "https://www.linkedin.com/in/parthasarathyyy-m/",
@@ -28,24 +28,31 @@ export const experience: {
   place: "Chennai, India",
   groups: [
     {
-      title: "Boldcreate agent platform",
+      title: "The bug-fix pipeline",
       story:
-        "Boldcreate is Syncfusion's AI developer platform: a Tauri desktop app, a CLI and a cloud agent. I built its integrated terminal, which runs commands locally or in remote cloud-agent sessions and streams the output live, along with @-mention file references and configurable custom agents on the Pi Agent SDK. I helped add Agent Client Protocol support so external clients like Zed can work with our agents, and I tuned the agent harness to cut model consumption costs by 30%. I also built the event-driven issue-resolution workflow: a BoldDesk webhook arrives, and an agent analyzes the ticket, fixes the code, runs the tests and opens a pull request.",
-      note: { figure: "−30%", label: "model consumption cost after harness work" },
+        "Boldcreate is Syncfusion's AI developer platform: a Tauri desktop app, a CLI and a cloud agent. For it I built an autonomous bug-fix pipeline. New QA tickets in BoldDesk trigger agent sessions through webhooks, and the agent analyzes the issue, writes the fix, runs the tests and opens a pull request. It handles 30–40 tickets a day, and about 80% of its pull requests are merged the same day without reviewer changes, which frees developers to ship features.",
+      note: { figure: "80%", label: "of its pull requests merged the same day" },
+    },
+    {
+      title: "Boldcreate agents and desktop app",
+      story:
+        "I cut LLM costs by 30% by optimizing how the agent harness uses models. I built the integrated terminal, which runs commands locally or remotely through the cloud agent and streams the output live, along with configurable custom agents on the Pi Agent SDK and @-mention file references in chat. I also shipped the build and release pipelines for the CLI and desktop app.",
+      note: { figure: "−30%", label: "LLM costs after optimizing the agent harness" },
     },
     {
       title: "Code Studio and developer tools",
       story:
-        "I'm a core developer of Syncfusion Code Studio, a customized VS Code-based development environment. I contributed to four MCP servers that connect AI agents to external developer tools, and I built internal developer tools and VS Code extensions with Node.js and React.",
+        "I'm a core developer of Syncfusion Code Studio, a customized VS Code-based development environment. I built four MCP servers that connect AI agents to external developer tools and services, and internal VS Code extensions and developer tools with Node.js and React. I also led internal sessions on Spec-Driven Development, introducing OpenSpec and Spec Kit to engineering teams.",
       note: { figure: "4", label: "MCP servers connecting agents to developer tools" },
     },
-    {
-      title: "Delivery and knowledge sharing",
-      story:
-        "I work on the CLI and desktop build and release pipelines and ship features in bi-weekly releases. I also led internal sessions on Spec-Driven Development with OpenSpec and Spec Kit.",
-      note: { figure: "2 wk", label: "release cadence for CLI and desktop" },
-    },
   ],
+};
+
+export const earlier = {
+  title: "Graduate Trainee",
+  company: "Bannari Amman Institute of Technology",
+  period: "June 2023 to January 2024",
+  story: "I taught C and C++ programming to first-year engineering students through classes and lab sessions.",
 };
 
 export type Project = {
@@ -68,17 +75,16 @@ export const projects: Project[] = [
     status: "production at Syncfusion",
     summary:
       "An AI-powered developer platform made up of a Tauri desktop application, a CLI, and a cloud agent.",
-    role: "Contributor",
+    role: "Software Engineer",
     built: [
-      "The integrated terminal, supporting local execution and remote terminal sessions through the cloud agent with live output streaming.",
-      "@-mention file referencing, allowing project files to provide contextual input directly from chat prompts.",
-      "Configurable custom agents with independent system prompts, tools, and capabilities.",
-      "Initial Agent Client Protocol (ACP) integration for external clients such as Zed.",
-      "Agent harness optimizations that reduced model consumption costs by 30%.",
-      "An autonomous issue-resolution flow that turns testing-team webhooks into analyzed fixes, validated tests, and pull requests.",
-      "CLI and desktop build and release pipeline improvements.",
+      "An autonomous bug-fix pipeline that turns QA tickets into tested pull requests, handling 30–40 tickets a day.",
+      "Agent harness optimizations that cut LLM costs by 30%.",
+      "The integrated terminal, running commands locally or remotely through the cloud agent with live output streaming.",
+      "Configurable custom agents, each with its own system prompt, tools and capabilities.",
+      "@-mention file referencing, so users can attach project files as context directly in prompts.",
+      "Build and release pipelines for the CLI and desktop app.",
     ],
-    stack: ["TypeScript", "Tauri", "Pi Agent SDK", "ACP", "MCP", "Webhooks", "CI/CD"],
+    stack: ["TypeScript", "Tauri", "Pi Agent SDK", "Webhooks", "CI/CD"],
   },
   {
     id: "code-studio",
@@ -90,8 +96,7 @@ export const projects: Project[] = [
     role: "Core developer",
     built: [
       "Four MCP servers, built with the MCP SDK, that connect AI agents to external developer tools and services.",
-      "Internal developer tools and VS Code extensions with Node.js and React, aimed at developer productivity.",
-      "Features and workflow improvements shipped in bi-weekly product releases.",
+      "Internal VS Code extensions and developer tools with Node.js and React.",
       "Internal sessions on Spec-Driven Development, covering OpenSpec and Spec Kit.",
     ],
     stack: ["TypeScript", "VS Code extensions", "MCP", "Node.js", "React.js"],
@@ -105,21 +110,21 @@ export const projects: Project[] = [
       "An open-source contribution to Continue, an open-source AI coding assistant: OpenRouter support as a model provider.",
     role: "Contributor",
     built: [
-      "Added OpenRouter as a model provider.",
-      "Dynamic model loading, so the available models come from OpenRouter instead of a fixed list.",
-      "A fuzzy-search model selector.",
+      "Added OpenRouter as a model provider, giving users access to every model on the OpenRouter API.",
+      "Dynamic model discovery, replacing a manually maintained model list.",
+      "A fuzzy-search model selector that makes finding models faster.",
     ],
     links: [{ label: "Pull request #8738", url: "https://github.com/continuedev/continue/pull/8738" }],
   },
 ];
 
 export const skills: [string, string][] = [
-  ["Languages", "TypeScript"],
+  ["Languages", "TypeScript, JavaScript, C, C++"],
+  ["AI and LLM engineering", "AI agents, LLM applications, agent orchestration, tool calling, prompt engineering, LLM cost optimization, Model Context Protocol (MCP), Pi Agent SDK"],
   ["Frontend and desktop", "React.js, Tauri"],
-  ["Backend", "Node.js"],
-  ["AI agents", "Pi Agent SDK, custom agents, agent orchestration, agent workflows, agent harness engineering, MCP, ACP, agent skills"],
-  ["Developer tools", "VS Code extension development, CLI development, MCP server development"],
-  ["Infrastructure", "Webhooks, CI/CD, build pipelines, Git, Linux"],
+  ["Backend", "Node.js, webhooks, event-driven systems"],
+  ["Developer tooling", "VS Code extensions, CLI tools, MCP servers, AI coding assistants"],
+  ["DevOps and tools", "CI/CD, build and release pipelines, Git, Linux"],
 ];
 
 export const education = {

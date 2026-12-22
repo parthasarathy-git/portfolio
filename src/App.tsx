@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { profile, experience, projects, skills, education } from "./data";
+import { profile, experience, earlier, projects, skills, education } from "./data";
 
 const nav = [
   ["experience", "Experience"],
@@ -45,7 +45,7 @@ const edges = ["M182 46 H206", "M390 46 H414", "M510 76 V132", "M422 170 H398"];
 const figNotes = [
   "Tickets from the testing team arrive as BoldDesk webhooks",
   "Analysis, fix and tests run autonomously in the agent",
-  "Every resolved ticket ends as a pull request",
+  "About 80% of the pull requests are merged the same day",
 ];
 const steps = ["BoldDesk webhook", "Agent analyzes the ticket", "Fix code", "Run tests", "Pull request"];
 
@@ -108,7 +108,7 @@ function Schematic() {
         </ol>
       </div>
       <figcaption className="mt-3 text-sm text-dim">
-        Fig. 1, the event-driven issue-resolution workflow I built for Boldcreate at Syncfusion
+        Fig. 1, the autonomous bug-fix pipeline I built for Boldcreate at Syncfusion
       </figcaption>
     </figure>
   );
@@ -309,6 +309,16 @@ export default function App() {
                 )}
               </div>
             ))}
+          </div>
+
+          <div className="mt-14 border-t border-line pt-10">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 className="text-[22px] font-medium">
+                {earlier.title}, {earlier.company}
+              </h3>
+              <p className="text-[15px] text-dim">{earlier.period}</p>
+            </div>
+            <p className="mt-3 max-w-[64ch] text-[17px] leading-[28px] text-soft">{earlier.story}</p>
           </div>
         </Section>
 
