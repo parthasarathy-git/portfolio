@@ -381,7 +381,7 @@ export default function App() {
             </dd>
             <dt className="text-dim">GitHub</dt>
             <dd>
-              <Ext href={profile.github}>parthasarathy-git</Ext>
+              <Ext href={profile.github}>parxtaa</Ext>
             </dd>
             <dt className="text-dim">LinkedIn</dt>
             <dd>

@@ -8,7 +8,7 @@ export const profile = {
   summary:
     "Software Engineer with 2 years of experience specializing in AI agent systems, developer tooling, and TypeScript application development. I have contributed to production developer platforms at Syncfusion across desktop, CLI, and cloud environments, with a focus on agent orchestration, autonomous workflows, infrastructure optimization, and developer experience.",
   email: "parthasarathyvenkidusamym@gmail.com",
-  github: "https://github.com/parthasarathy-git",
+  github: "https://github.com/parxtaa",
   linkedin: "https://www.linkedin.com/in/parthasarathyyy-m/",
   resume: "./Parthasarathy_Venkidusamy.pdf",
 };
