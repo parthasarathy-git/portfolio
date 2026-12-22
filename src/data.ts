@@ -1,4 +1,4 @@
-// Edit this file to update the site. Every claim here comes from the resume.
+// Edit this file to update the site. Claims come from the resume; sidekick's come from its repo.
 export const profile = {
   name: "Parthasarathy Venkidusamy M",
   role: "Software Engineer",
@@ -100,6 +100,24 @@ export const projects: Project[] = [
       "Internal sessions on Spec-Driven Development, covering OpenSpec and Spec Kit.",
     ],
     stack: ["TypeScript", "VS Code extensions", "MCP", "Node.js", "React.js"],
+  },
+  {
+    id: "sidekick",
+    name: "sidekick",
+    title: "sidekick",
+    status: "in progress, 1 of 4 milestones done",
+    summary:
+      "My own terminal coding agent, built to keep the user in control. It works with any OpenAI-compatible model, free ones included.",
+    role: "Creator",
+    built: [
+      "An agent loop that streams replies, runs tool calls and feeds errors back to the model so it can recover.",
+      "Tools to read, write and edit files and run shell commands, asking before every edit and command.",
+      "File tools that stay inside the project folder, symlinks included.",
+      "A provider layer built on fetch with its own stream parser, so there is no vendor SDK.",
+      "Next: diffs in prompts, saved sessions, cost tracking and MCP tools.",
+    ],
+    stack: ["TypeScript", "Node.js"],
+    links: [{ label: "Code on GitHub", url: "https://github.com/parxtaa/sidekick" }],
   },
   {
     id: "continue",
