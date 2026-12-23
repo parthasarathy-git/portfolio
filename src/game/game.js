@@ -1,3 +1,4 @@
+import { education, experience } from "../data";
 import "./game.css";
 import { cards, html, profile, skillList, wholePage } from "./content.js";
 import { T, GROUND, LENGTH, FLAG, zones, gaps, ledges, blocks, bugs, tickets } from "./level.js";
@@ -252,8 +253,8 @@ function draw() {
     const ink = L.night > 0.35 || L.t > 0.66 ? "#fffdf5" : "#1b2126";
     const big = (s, sub, x) => { if (!near(x - 100, 400)) return; text(s, x, 34, 34, ink, "left"); sub && text(sub, x, 47, 12, ink, "left"); };
     big("Parthasarathy M", "Software engineer, AI agents and developer tools", 4 * T);
-    big("College", "2019 to 2024", 36 * T);
-    big("Syncfusion", "December 2024 to present", 73 * T);
+    big("College", education.period, 36 * T);
+    big("Syncfusion", experience[0].period, 73 * T);
     big("Projects", "Two at work, two of my own, one open source", 107 * T);
     big("Skills", "Each block is a set of tools", 168 * T);
     big("Contact", "Raise the flag", 203 * T);
