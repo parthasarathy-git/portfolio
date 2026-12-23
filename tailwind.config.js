@@ -7,21 +7,22 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Instrument Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ['"Instrument Serif"', "ui-serif", "Georgia", "serif"],
+        sans: ['"Archivo Variable"', "Archivo", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", '"Liberation Mono"', "monospace"],
       },
-      // An engineer's notebook: warm paper by day, the same desk under a lamp by night.
+      // A ticket board: cool white wall, yellow ticket stock, blue stamp ink.
       // Values live in src/index.css so both themes share one set of names.
       colors: {
-        paper: v("paper"),
+        wall: v("wall"),
         sheet: v("sheet"),
         tint: v("tint"),
         ink: v("ink"),
         soft: v("soft"),
         dim: v("dim"),
-        pen: v("pen"),
-        "on-pen": v("on-pen"),
-        line: "rgb(var(--ink) / 0.1)",
+        stamp: v("stamp"),
+        ticket: v("ticket"),
+        "on-ticket": v("on-ticket"),
+        line: "rgb(var(--ink) / 0.12)",
       },
       transitionTimingFunction: {
         out: "cubic-bezier(0.22, 1, 0.36, 1)",

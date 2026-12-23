@@ -1,51 +1,96 @@
+@import "@fontsource-variable/archivo/wdth.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Warm paper ramp, as RGB channels so Tailwind can add opacity */
 :root {
-  --paper: 247 244 238;
-  --sheet: 253 251 247;
-  --tint: 239 233 223;
-  --ink: 31 27 22;
-  --soft: 94 85 74;
-  --dim: 123 114 102;
-  --pen: 194 65 12;      /* vermilion, 4.7:1 on paper */
-  --on-pen: 253 251 247;
+  --wall: 243 245 245;
+  --sheet: 255 255 255;
+  --tint: 230 234 234;
+  --ink: 20 24 26;
+  --soft: 71 79 83;
+  --dim: 98 107 111;
+  --stamp: 29 63 187;
+  --ticket: 246 201 39;
+  --on-ticket: 20 24 26;
   color-scheme: light;
 }
 
-/* Night: the same warm ramp, inverted, with a lighter pen so it still reads */
 .dark {
-  --paper: 22 21 19;
-  --sheet: 28 26 24;
-  --tint: 38 36 33;
-  --ink: 239 233 222;
-  --soft: 170 163 152;
-  --dim: 138 132 122;
-  --pen: 238 107 47;     /* 5.8:1 on paper */
-  --on-pen: 22 21 19;
+  --wall: 23 25 26;
+  --sheet: 32 35 36;
+  --tint: 43 47 48;
+  --ink: 236 239 239;
+  --soft: 176 183 185;
+  --dim: 141 149 152;
+  --stamp: 157 178 255;
+  --ticket: 232 188 34;
   color-scheme: dark;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { @apply bg-paper font-sans text-ink antialiased; font-size: 16px; }
-::selection { background: rgb(var(--pen) / 0.2); }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid rgb(var(--pen)); outline-offset: 3px; border-radius: 6px; }
-
-/* Engineering paper, only inside the figure */
-.dot-grid {
-  background-color: rgb(var(--sheet));
-  background-image: radial-gradient(rgb(var(--ink) / 0.14) 1px, transparent 1px);
-  background-size: 16px 16px;
-  background-position: 8px 8px;
+body { @apply bg-wall font-sans text-ink antialiased; font-size: 16px; }
+::selection { background: rgb(var(--ticket)); color: rgb(var(--on-ticket)); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+  outline: 2px solid rgb(var(--stamp)); outline-offset: 3px; border-radius: 4px;
 }
 
-.enter { animation: enter 520ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-.enter-2 { animation-delay: 60ms; }
-@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@layer components {
+  /* Archivo at its narrowest: the lettering of a printed job ticket */
+  .narrow { font-stretch: 62%; font-weight: 600; }
+
+  .name { @apply narrow; font-size: 16vw; line-height: 0.92; letter-spacing: -0.015em; }
+  @media (min-width: 1024px) {
+    .name { font-size: min(9.55vw, 138px); white-space: nowrap; }
+  }
+
+  .stamp {
+    @apply narrow inline-block whitespace-nowrap rounded border-2 border-stamp text-stamp;
+    padding: 4px 8px; font-size: 18px; line-height: 1; transform: rotate(-4deg);
+  }
+
+  /* One ticket on the board, with the hole it hangs from */
+  .ticket {
+    @apply relative flex flex-col justify-between rounded-md bg-ticket text-on-ticket;
+    height: 84px; padding: 8px;
+    -webkit-mask: radial-gradient(circle 5px at calc(100% - 12px) 12px, #0000 calc(100% - 0.75px), #000);
+    mask: radial-gradient(circle 5px at calc(100% - 12px) 12px, #0000 calc(100% - 0.75px), #000);
+  }
+  .ticket.open { background: rgb(var(--sheet)); color: rgb(var(--soft)); box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.14); }
+  .ticket .no { @apply narrow tabular-nums; font-size: 24px; line-height: 1; }
+  /* On yellow the ink stays dark blue in both themes */
+  .ticket .stamp, .part .stamp { color: rgb(29 63 187); border-color: rgb(29 63 187); }
+  .ticket .stamp { align-self: center; font-size: 15px; padding: 3px 5px; animation: press 180ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @media (min-width: 1024px) {
+    .ticket { height: 98px; padding: 10px; }
+    .ticket .no { font-size: 32px; }
+    .ticket .stamp { font-size: 17px; }
+  }
+  @media (min-width: 1280px) {
+    .ticket .stamp { font-size: 21px; padding: 4px 8px; }
+  }
+
+  /* One part of the long ticket: notched where it tears from the next */
+  .part {
+    @apply bg-ticket text-on-ticket;
+    --r: 9px;
+    --m: radial-gradient(circle var(--r) at 0 0, #0000 calc(100% - 0.75px), #000),
+      radial-gradient(circle var(--r) at 100% 0, #0000 calc(100% - 0.75px), #000),
+      radial-gradient(circle var(--r) at 0 100%, #0000 calc(100% - 0.75px), #000),
+      radial-gradient(circle var(--r) at 100% 100%, #0000 calc(100% - 0.75px), #000);
+    -webkit-mask: var(--m); -webkit-mask-composite: source-in; mask: var(--m); mask-composite: intersect;
+  }
+  .part + .part { margin-top: -1px; border-top: 2px dashed rgb(var(--on-ticket) / 0.35); }
+  @media (min-width: 1024px) {
+    .part + .part { margin: 0 0 0 -1px; border-top: 0; border-left: 2px dashed rgb(var(--on-ticket) / 0.35); }
+  }
+}
+
+/* The day plays once: each merged ticket gets its stamp in turn */
+@keyframes press { from { opacity: 0; transform: rotate(-4deg) scale(1.5); } to { opacity: 1; transform: rotate(-4deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .enter { animation: none; }
+  .ticket .stamp { animation: none; }
 }
