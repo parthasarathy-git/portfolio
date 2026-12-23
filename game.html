@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parthasarathy M, the playable portfolio</title>
+    <meta name="description" content="A side-scrolling game through Parthasarathy M's work as a software engineer. Everything can also be read as a plain page." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <canvas id="stage" aria-hidden="true"></canvas>
+
+    <header id="hud">
+      <nav aria-label="Jump to a part of the level" id="zones"></nav>
+      <label class="zone-pick"><span class="sr">Jump to</span><select id="zone-pick"></select></label>
+      <p id="count"></p>
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+      <button type="button" class="read">Read as a page</button>
+    </header>
+
+    <div id="toast" role="status"></div>
+
+    <div id="pad">
+      <div>
+        <button type="button" data-key="left" aria-label="Run left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <button type="button" data-key="right" aria-label="Run right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+      </div>
+      <button type="button" data-key="jump" class="jump">Jump</button>
+    </div>
+
+    <main id="title">
+      <h1></h1>
+      <p id="pitch"></p>
+      <div class="row">
+        <button type="button" id="play" class="primary">Play</button>
+        <button type="button" class="read">Read as a page</button>
+      </div>
+      <p id="help"></p>
+    </main>
+
+    <dialog id="card" aria-labelledby="card-title"><div id="card-body"></div><button type="button" class="primary close" autofocus>Keep playing</button></dialog>
+    <dialog id="page" aria-label="Everything in the game, as a page"><div id="page-body"></div><button type="button" class="primary close" autofocus>Back to the game</button></dialog>
+
+    <script type="module" src="/src/game/game.js"></script>
+  </body>
+</html>
