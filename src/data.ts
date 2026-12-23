@@ -1,4 +1,4 @@
-// Edit this file to update the site. Claims come from the resume; sidekick's come from its repo.
+// Edit this file to update the site. Claims come from the resume; sidekick's and Streak's come from their repos.
 export const profile = {
   name: "Parthasarathy Venkidusamy M",
   role: "Software Engineer",
@@ -118,6 +118,28 @@ export const projects: Project[] = [
     ],
     stack: ["TypeScript", "Node.js"],
     links: [{ label: "Code on GitHub", url: "https://github.com/parxtaa/sidekick" }],
+  },
+  {
+    id: "streak",
+    name: "streak",
+    title: "Streak",
+    status: "released, v1.2.1 on GitHub",
+    summary:
+      "An Android habit tracker for building good habits and quitting bad ones. Everything stays on the phone: no account, no server, no analytics.",
+    role: "Creator",
+    built: [
+      "Two kinds of habit: build habits, daily or a set number of times a week, and quit habits that count clean time until a slip is logged.",
+      "Streaks calculated from timestamped check-in and slip events in SQLite and never stored, so they can't drift, with time zones and the date line handled.",
+      "Daily and per-habit reminders on a rolling 14-day local notification schedule, which don't name habits unless the user allows it.",
+      "A Material 3 Expressive interface with Material You colours, light, dark and pure-black themes, and colour presets.",
+      "In-app updates that check GitHub Releases, download the new APK and hand it to Android's installer.",
+      "CI/CD on GitHub Actions: lint, typecheck and Jest tests on every pull request, and signed release APKs published from version tags.",
+    ],
+    stack: ["TypeScript", "React Native", "Expo", "Expo Router", "SQLite", "Jest", "GitHub Actions"],
+    links: [
+      { label: "Code on GitHub", url: "https://github.com/parxtaa/streak" },
+      { label: "Download the APK", url: "https://github.com/parxtaa/streak/releases/latest" },
+    ],
   },
   {
     id: "continue",
