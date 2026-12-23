@@ -4,42 +4,32 @@ import today from "./assets/streak-today.webp";
 import detail from "./assets/streak-detail.webp";
 import quit from "./assets/streak-quit.webp";
 
-/* ── Hero: one day of the bug-fix pipeline, a ticket per QA ticket ── */
+/* ── Hero: one day of the bug-fix pipeline as a tower. Each window is a QA ticket; merged ones are lit ── */
 
 const merged = board.tickets - board.open.length;
 
-const Tick = () => (
-  <svg viewBox="0 0 20 16" className="tick" aria-hidden="true">
-    <path d="M2 8l5.5 5.5L18 2.5" />
-  </svg>
-);
-
-export function Board() {
+export function Tower() {
   return (
-    <figure>
+    <figure className="tower lg:self-end">
       <div
         role="img"
-        aria-label={`A board of ${board.tickets} tickets: ${merged} merged, ${board.open.length} still open`}
-        className="grid grid-cols-7 gap-1.5 sm:gap-2"
+        aria-label={`A tower with ${board.tickets} windows, one per ticket: ${merged} lit for merged, ${board.open.length} dark for still open`}
+        className="grid grid-cols-7 gap-2 lg:grid-cols-5 lg:gap-3"
       >
-        {Array.from({ length: board.tickets }, (_, i) => {
-          const open = board.open.includes(i + 1);
-          return (
-            <div key={i} aria-hidden="true" className={`ticket ${open ? "open" : ""}`}>
-              <span className="no">{i + 1}</span>
-              {!open && <Tick />}
-            </div>
-          );
-        })}
+        {Array.from({ length: board.tickets }, (_, i) => (
+          <span
+            key={i}
+            aria-hidden="true"
+            className={`pixel window ${board.open.includes(i + 1) ? "" : "lit"}`}
+            style={{ animationDelay: `${300 + ((i * 17) % 35) * 30}ms` }}
+          >
+            {i + 1}
+          </span>
+        ))}
       </div>
-      <figcaption className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] leading-6">
-        <span className="flex items-center gap-2">
-          <i className="h-4 w-4 rounded-sm bg-ticket" /> {merged} merged the same day, no reviewer changes
-        </span>
-        <span className="flex items-center gap-2">
-          <i className="h-4 w-4 rounded-sm border border-ink/40" /> {board.open.length} still open
-        </span>
-        <span className="text-soft">A typical day, illustrated</span>
+      <figcaption className="mt-5 text-[15px] leading-[22px]">
+        <span className="pixel block text-[28px] leading-7 text-mango">{merged} of {board.tickets} lights on</span>
+        Each window is a QA ticket. Lit ones were merged the same day with no reviewer changes. A typical day, illustrated
       </figcaption>
     </figure>
   );
@@ -49,15 +39,15 @@ export function Board() {
 
 export function CostBars() {
   return (
-    <figure className="mt-8">
-      <figcaption className="text-[19px] leading-[30px]">
+    <figure className="mt-10">
+      <figcaption className="text-[20px] leading-[31px]">
         I cut LLM costs by 30% by changing how the agent harness uses models
       </figcaption>
-      <div className="mt-3 grid grid-cols-[56px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 text-[15px]">
-        <span className="text-soft">Before</span>
-        <div className="h-8 rounded bg-tint" />
+      <div className="mt-4 grid grid-cols-[56px_minmax(0,1fr)] items-center gap-x-4 gap-y-2">
+        <span className="text-blush">Before</span>
+        <div className="h-9 bg-[#8d3f9e]" />
         <span>After</span>
-        <div className="h-8 w-[70%] rounded bg-ticket" />
+        <div className="h-9 w-[70%] bg-mango" />
       </div>
     </figure>
   );
@@ -73,16 +63,16 @@ const parts = [
   ["Pull request", "Opened for review"],
 ];
 
-export function LongTicket() {
+export function Pipeline() {
   return (
-    <ol className="grid w-full lg:grid-cols-[1fr_1fr_1fr_1fr_1.15fr]" aria-label="How a ticket becomes a pull request">
+    <ol className="grid w-full lg:grid-cols-5" aria-label="How a ticket becomes a pull request">
       {parts.map(([title, text], i) => (
-        <li key={title} className="part flex min-h-[112px] items-start justify-between gap-4 px-5 py-5 lg:min-h-[216px] lg:flex-col">
+        <li key={title} className="part flex min-h-[104px] items-start justify-between gap-3 px-5 py-5 lg:min-h-[230px] lg:flex-col lg:px-4">
           <div>
-            <p className="narrow text-[28px] leading-none">{title}</p>
+            <p className="pixel text-[30px] leading-[26px]">{title}</p>
             <p className="mt-3 max-w-[24ch] text-[15px] leading-[21px]">{text}</p>
           </div>
-          {i === parts.length - 1 && <span className="stamp !text-[24px]">Merged</span>}
+          {i === parts.length - 1 && <span className="pixel -rotate-3 bg-night px-2.5 py-1 text-[26px] leading-7 text-mango">Merged</span>}
         </li>
       ))}
     </ol>
@@ -94,24 +84,24 @@ export function LongTicket() {
 export function Plugs() {
   const ys = [54, 118, 182, 246];
   return (
-    <svg viewBox="0 0 560 300" className="w-full max-w-[620px]" role="img" aria-label="An AI agent in Code Studio connected through four MCP servers to external tools and services">
-      <rect x="1" y="1" width="188" height="298" rx="12" className="fill-sheet stroke-ink/20" strokeWidth="2" />
-      <text x="24" y="42" fontSize="20" fontWeight="600" className="fill-ink">Code Studio</text>
-      <rect x="24" y="118" width="142" height="64" rx="8" className="fill-ink" />
-      <text x="95" y="157" textAnchor="middle" fontSize="20" fontWeight="500" className="fill-wall">AI agent</text>
+    <svg viewBox="0 0 560 300" shapeRendering="crispEdges" className="pixel w-full max-w-[640px] fill-night" fontSize="26" role="img" aria-label="An AI agent in Code Studio connected through four MCP servers to external tools and services">
+      <rect width="180" height="300" className="fill-white" />
+      <text x="20" y="40">Code Studio</text>
+      <rect x="20" y="118" width="140" height="64" />
+      <text x="90" y="158" textAnchor="middle" className="fill-mango">AI agent</text>
       {ys.map((y) => (
         <g key={y}>
-          <path d={`M166 150 C 236 150 210 ${y} 272 ${y}`} fill="none" className="stroke-ink" strokeWidth="3" />
-          <rect x="272" y={y - 22} width="112" height="44" rx="6" className="fill-ticket" />
-          <text x="328" y={y + 7} textAnchor="middle" fontSize="20" wordSpacing="3" className="narrow fill-on-ticket">MCP server</text>
-          <path d={`M384 ${y - 9} h24 M384 ${y + 9} h24`} className="stroke-ink" strokeWidth="5" />
+          <path d={`M160 150 H216 V${y} H262`} fill="none" className="stroke-night" strokeWidth="4" />
+          <rect x="262" y={y - 23} width="122" height="46" />
+          <text x="323" y={y + 8} textAnchor="middle" className="fill-mint">MCP server</text>
+          <path d={`M384 ${y - 9} h26 M384 ${y + 9} h26`} className="stroke-night" strokeWidth="5" />
         </g>
       ))}
-      <rect x="400" y="16" width="159" height="268" rx="12" className="fill-sheet stroke-ink/20" strokeWidth="2" />
-      <text x="480" y="134" textAnchor="middle" fontSize="20" fontWeight="500" className="fill-ink">
-        <tspan x="480">Developer</tspan>
-        <tspan x="480" dy="26">tools and</tspan>
-        <tspan x="480" dy="26">services</tspan>
+      <rect x="406" width="154" height="300" className="fill-white" />
+      <text textAnchor="middle">
+        <tspan x="483" y="132">Developer</tspan>
+        <tspan x="483" dy="26">tools and</tspan>
+        <tspan x="483" dy="26">services</tspan>
       </text>
     </svg>
   );
@@ -134,7 +124,7 @@ const session: [string, string][] = [
 export function Terminal() {
   return (
     <figure className="w-full">
-      <div className="rounded-lg bg-[#121516] p-5 font-mono text-[13px] leading-6 sm:px-7 sm:py-5 sm:text-[14px] sm:leading-[26px]">
+      <div className="bg-[#17082a] p-5 font-mono text-[13px] leading-6 sm:px-7 sm:py-5 sm:text-[14px] sm:leading-[26px]">
         <p className="text-[#dfe3e4]">
           <span className="text-[#9aa4a7]">~/demo $</span> sidekick -p "Tidy up the project"
         </p>
@@ -144,7 +134,7 @@ export function Terminal() {
           </p>
         ))}
       </div>
-      <figcaption className="mt-3 text-sm leading-5 text-soft">
+      <figcaption className="mt-3 text-sm leading-5 text-night">
         Output from sidekick's scripted safety demo: it's stopped at the folder's edge, then told no
       </figcaption>
     </figure>
@@ -211,7 +201,7 @@ export function ModelPicker() {
   });
   return (
     <figure className="w-full max-w-[520px]">
-      <div className="rounded-lg bg-sheet p-3">
+      <div className="bg-white p-3 text-night">
         <label htmlFor="model-search" className="sr-only">Search models</label>
         <input
           id="model-search"
@@ -222,15 +212,15 @@ export function ModelPicker() {
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
-          className="h-12 w-full rounded-lg bg-tint px-4 text-[17px] placeholder:text-dim"
+          className="h-12 w-full bg-[#ffe3ee] px-4 text-[17px] placeholder:text-night/70"
         />
         <ul className="mt-2 h-[200px] overflow-y-auto" aria-live="polite" tabIndex={0} aria-label="Matching models">
           {found.map(({ name, hits }) => (
-            <li key={name} className="flex h-10 items-center px-4 text-[16px] text-soft">
+            <li key={name} className="flex h-10 items-center px-4 text-[16px]">
               <span className="truncate">
                 {[...name].map((ch, i) =>
                   hits.includes(i) ? (
-                    <mark key={i} className="rounded-sm bg-ticket text-on-ticket">{ch}</mark>
+                    <mark key={i} className="bg-mango text-night">{ch}</mark>
                   ) : (
                     ch
                   ),
@@ -238,10 +228,10 @@ export function ModelPicker() {
               </span>
             </li>
           ))}
-          {found.length === 0 && <li className="flex h-10 items-center px-4 text-dim">No model matches</li>}
+          {found.length === 0 && <li className="flex h-10 items-center px-4">No model matches</li>}
         </ul>
       </div>
-      <figcaption className="mt-3 text-sm leading-5 text-soft">
+      <figcaption className="mt-3 text-sm leading-5 text-night">
         A small copy of the idea, with nine models. Type a few letters, like “cld”
       </figcaption>
     </figure>

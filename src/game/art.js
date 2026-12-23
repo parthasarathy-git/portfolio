@@ -3,7 +3,7 @@ const P = {
   H: "#f6c927", h: "#c99a12", S: "#a86b45", s: "#8a5435", K: "#1b2126", T: "#2d4a7c", t: "#213759", W: "#f4f1e8", B: "#c2452d", b: "#8f2f1f",
   G: "#fffdf5", Y: "#f6c927", y: "#d9a80f", I: "#1d3fbb",
 };
-function sprite(rows) {
+export function sprite(rows) {
   const c = document.createElement("canvas");
   c.width = Math.max(...rows.map((r) => r.length));
   c.height = rows.length;

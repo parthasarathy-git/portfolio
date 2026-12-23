@@ -1,81 +1,43 @@
 @import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/jersey-10";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --wall: 243 245 245;
-  --sheet: 255 255 255;
-  --tint: 230 234 234;
-  --ink: 20 24 26;
-  --soft: 71 79 83;
-  --dim: 98 107 111;
-  --stamp: 29 63 187;
-  --ticket: 246 201 39;
-  --on-ticket: 20 24 26;
-  color-scheme: light;
-}
-
-.dark {
-  --wall: 23 25 26;
-  --sheet: 32 35 36;
-  --tint: 43 47 48;
-  --ink: 236 239 239;
-  --soft: 176 183 185;
-  --dim: 141 149 152;
-  --stamp: 157 178 255;
-  --ticket: 232 188 34;
-  color-scheme: dark;
-}
-
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { @apply bg-wall font-sans text-ink antialiased; font-size: 16px; }
-::selection { background: rgb(var(--ticket)); color: rgb(var(--on-ticket)); }
-a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
-  outline: 2px solid rgb(var(--stamp)); outline-offset: 3px; border-radius: 4px;
-}
+html { scroll-behavior: smooth; scroll-padding-top: 3.5rem; background: #2b0b3f; }
+body { @apply font-sans text-night antialiased; font-size: 16px; overflow-x: clip; }
+::selection { background: #ffc83d; color: #2b0b3f; }
+a:focus-visible, summary:focus-visible, input:focus-visible, ul:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
 @layer components {
-  /* Archivo at its narrowest: the lettering of a printed job ticket */
-  .narrow { font-stretch: 62%; font-weight: 600; }
+  /* The game's lettering */
+  .pixel { font-family: "Jersey 10", "Archivo Variable", sans-serif; font-weight: 400; }
+  .name { @apply pixel; font-size: min(16.2vw, 130px); line-height: 0.8; }
+  @media (min-width: 1024px) { .name { font-size: min(10.4vw, 156px); } }
 
-  .name { @apply narrow; font-size: 16vw; line-height: 0.92; letter-spacing: -0.015em; margin-left: -0.03em; }
-  @media (min-width: 1024px) {
-    .name { font-size: min(9.55vw, 138px); white-space: nowrap; }
+  /* Corners cut in one step, like the game's blocks */
+  .notch, .picture {
+    --n: 6px;
+    clip-path: polygon(var(--n) 0, calc(100% - var(--n)) 0, calc(100% - var(--n)) var(--n), 100% var(--n), 100% calc(100% - var(--n)), calc(100% - var(--n)) calc(100% - var(--n)), calc(100% - var(--n)) 100%, var(--n) 100%, var(--n) calc(100% - var(--n)), 0 calc(100% - var(--n)), 0 var(--n), var(--n) var(--n));
   }
-
-  .stamp {
-    @apply narrow inline-block whitespace-nowrap rounded border-2 border-stamp text-stamp;
-    padding: 4px 8px; font-size: 18px; line-height: 1; transform: rotate(-4deg);
-  }
-
-  /* One ticket on the board, with the hole it hangs from */
-  .ticket {
-    @apply relative rounded bg-ticket text-on-ticket;
-    height: 48px; padding: 6px;
-    -webkit-mask: radial-gradient(circle 4px at calc(100% - 9px) 9px, #0000 calc(100% - 0.75px), #000);
-    mask: radial-gradient(circle 4px at calc(100% - 9px) 9px, #0000 calc(100% - 0.75px), #000);
-  }
-  .ticket.open { background: none; color: rgb(var(--soft)); box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.3); }
-  .ticket .no { @apply narrow tabular-nums; font-size: 18px; line-height: 1; }
-  .tick { position: absolute; right: 7px; bottom: 7px; width: 14px; fill: none; stroke: rgb(29 63 187); stroke-width: 3.5; animation: tick 200ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both; }
-  @media (min-width: 640px) {
-    .ticket { height: 84px; padding: 10px; }
-    .ticket .no { font-size: 28px; }
-    .tick { right: 10px; bottom: 10px; width: 24px; }
-  }
-
-  /* The frame every project picture sits in */
-  .picture { @apply flex items-center justify-center rounded-lg bg-tint; padding: 16px; }
+  .picture { @apply flex items-center justify-center text-night; --n: 12px; background: var(--c); padding: 24px 16px; }
   .picture:has(img) { padding-bottom: 0; }
-  @media (min-width: 640px) {
-    .picture { min-height: 440px; padding: 32px; }
+  @media (min-width: 640px) { .picture { min-height: 440px; padding: 36px; } }
+
+  .tower { @apply relative -mx-6 bg-plum px-6 pb-8 pt-6 text-white sm:-mx-10 sm:px-10 lg:mx-0 lg:px-7; }
+  @media (min-width: 1024px) {
+    /* Roof and mast */
+    .tower::before { content: ""; position: absolute; left: 24px; right: 24px; top: -18px; height: 18px; background: #4b1660; }
+    .tower::after { content: ""; position: absolute; left: calc(50% - 3px); top: -66px; width: 6px; height: 48px; background: linear-gradient(#ff4f6d 6px, #4b1660 6px); }
   }
+  .window { @apply flex items-end justify-end pb-0.5 pr-1.5; height: 42px; font-size: 20px; line-height: 1; background: #2b0b3f; color: #c9a2d8; }
+  .window.lit { background: #ffc83d; color: #2b0b3f; animation: light 1ms backwards; }
+  @media (min-width: 1024px) { .window { height: 48px; } }
 
   /* One part of the long ticket: notched where it tears from the next */
   .part {
-    @apply bg-ticket text-on-ticket;
+    @apply bg-white text-night;
     --r: 9px;
     --m: radial-gradient(circle var(--r) at 0 0, #0000 calc(100% - 0.75px), #000),
       radial-gradient(circle var(--r) at 100% 0, #0000 calc(100% - 0.75px), #000),
@@ -83,17 +45,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
       radial-gradient(circle var(--r) at 100% 100%, #0000 calc(100% - 0.75px), #000);
     -webkit-mask: var(--m); -webkit-mask-composite: source-in; mask: var(--m); mask-composite: intersect;
   }
-  /* On yellow the ink stays dark blue in both themes */
-  .part .stamp { color: rgb(29 63 187); border-color: rgb(29 63 187); }
-  .part + .part { margin-top: -1px; border-top: 2px dashed rgb(var(--on-ticket) / 0.35); }
+  .part + .part { margin-top: -1px; border-top: 2px dashed rgb(43 11 63 / 0.35); }
   @media (min-width: 1024px) {
-    .part + .part { margin: 0 0 0 -1px; border-top: 0; border-left: 2px dashed rgb(var(--on-ticket) / 0.35); }
+    .part + .part { margin: 0 0 0 -1px; border-top: 0; border-left: 2px dashed rgb(43 11 63 / 0.35); }
   }
+
+  .traveller[data-wet="true"] .dry, .traveller:not([data-wet="true"]) .wet { display: none; }
+
+  /* Sea life crosses the gap between projects */
+  .life { position: absolute; top: 40px; left: 0; animation: swim 48s linear -14s infinite; }
+  .life.back { animation-direction: reverse; animation-delay: -30s; }
 }
 
-@keyframes tick { from { opacity: 0; } to { opacity: 1; } }
+@keyframes light { from { background: #2b0b3f; color: #c9a2d8; } }
+@keyframes swim { from { transform: translateX(-12vw); } to { transform: translateX(108vw); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .tick { animation: none; }
+  .window.lit { animation: none; }
+  .life, .life.back { animation: none; left: 12%; }
+  .life.back { left: 74%; }
 }
