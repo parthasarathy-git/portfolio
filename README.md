@@ -2,6 +2,8 @@
 
 React + Vite + TypeScript + Tailwind CSS. All content lives in `src/data.ts`.
 
+`index.html` is the site and `game.html` is the playable version (`src/game/`); both read the same content.
+
 ```bash
 npm install
 npm run dev      # local preview

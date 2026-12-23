@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { profile, experience, projects, skills, education, type Project } from "./data";
 import { Board, CostBars, LongTicket, ModelPicker, Phones, Plugs, Terminal } from "./visuals";
+import gameShot from "./assets/game.webp";
 
 const nav = [
   ["experience", "Experience"],
@@ -212,6 +213,7 @@ export default function App() {
                   <a key={id} href={`#${id}`} className={`flex h-11 items-center rounded-lg px-3 ${ease} hover:bg-tint`}>{label}</a>
                 ))}
                 <a href={profile.github} target="_blank" rel="noreferrer" className={`flex h-11 items-center rounded-lg px-3 ${ease} hover:bg-tint`}>GitHub</a>
+                <a href="./game.html" className={`flex h-11 items-center rounded-lg px-3 ${ease} hover:bg-tint`}>Play</a>
               </div>
             </details>
           </div>
@@ -231,6 +233,21 @@ export default function App() {
                 <a href={`mailto:${profile.email}`} className={`${button} bg-ink text-wall hover:bg-ink/85`}>Email me</a>
                 <a href={profile.resume} target="_blank" rel="noreferrer" className={`${button} bg-tint hover:bg-ink/15`}>Resume</a>
               </div>
+              <a
+                href="./game.html"
+                className="group mt-10 block max-w-[34rem] overflow-hidden rounded-lg border-2 border-ink bg-ticket text-on-ticket"
+              >
+                <img src={gameShot} alt="" width={944} height={392} className="block w-full [image-rendering:pixelated]" />
+                <span className="flex items-center justify-between gap-4 border-t-2 border-ink px-4 py-3">
+                  <span>
+                    <span className="narrow block text-[28px] leading-none">Play my portfolio</span>
+                    <span className="mt-1 block text-[15px] leading-5">Stomp bugs and find my work</span>
+                  </span>
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="shrink-0 transition-transform duration-150 ease-out group-hover:translate-x-1">
+                    <path d="M7 4l13 8-13 8z" />
+                  </svg>
+                </span>
+              </a>
             </div>
             <Board />
           </div>
