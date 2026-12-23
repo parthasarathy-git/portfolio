@@ -29,16 +29,47 @@ const body = [
   ".bhHHHHHHH..",
   "..TTTTTTT...",
 ];
-export const hero = {
-  idle: sprite([...body, "..TTT.TTT...", "..TTt.TTt...", "..TTt.TTt...", "..KWWWKWWW.."]),
-  run: [
-    sprite([...body, ".TTT...TTT..", ".TTt....TTT.", "KKT.....tTWK", "KW.......WW."]),
-    sprite([...body, "..TTTTTT....", "...TTTTt....", "...TTttW....", "...KWWWW...."]),
-    sprite([...body, "...TTTTTT...", "..tTT.TTT...", ".WtT...TT...", ".KW....KWW.."]),
-    sprite([...body, "..TTTTTT....", "...TTTTt....", "...TTttW....", "...KWWWW...."]),
-  ],
-  jump: sprite([...body, ".TTTT.TTTT..", "TTTt...tTTW.", "WTt.....WWK.", "KW.........."]),
+/* ── The player. Change `look` to change who runs through the level ── */
+
+export const look = { hair: "hood", beard: "none", glasses: false, skin: "brown", top: "yellow" };
+
+const skins = { light: ["#e0ac7e", "#c48e62"], brown: ["#a86b45", "#8a5435"], deep: ["#7a4a2e", "#5f3721"] };
+const tops = { yellow: ["#f6c927", "#c99a12"], blue: ["#3f6fd1", "#2b4f9e"], white: ["#eef0ec", "#c3c9c4"], black: ["#3a4248", "#262c31"] };
+// Nine rows of head each; R is hair
+const heads = {
+  short: ["............", "....RRRRR...", "...RRRRRRR..", "..RRRRRRRR..", "..RRRSSSSS..", "..RRSKSSKS..", "..RSSKSSKS..", "...SSSSSSS..", "....SSssS..."],
+  side: ["....RRRRRR..", "...RRRRRRRR.", "..RRRRRRRRR.", "..RRRRRRRSR.", "..RRRSSSSS..", "..RRSKSSKS..", "..RSSKSSKS..", "...SSSSSSS..", "....SSssS..."],
+  curly: ["...RR.RR.R..", "..RRRRRRRRR.", ".RRRRRRRRRR.", ".RRRRRRRRR..", ".RRRRSSSRS..", "..RRSKSSKS..", "..RSSKSSKS..", "...SSSSSSS..", "....SSssS..."],
+  long: ["............", "...RRRRRR...", "..RRRRRRRR..", ".RRRRRRRRR..", ".RRRRSSSSS..", ".RRRSKSSKS..", ".RRRSKSSKS..", ".RRRSSSSSS..", ".RRRSSSsS..."],
 };
+export function makeHero({ hair, beard, glasses, skin, top }) {
+  [P.S, P.s] = skins[skin]; [P.H, P.h] = tops[top];
+  P.R = "#1f1a1c"; P.u = "#6b4a3a"; P.F = "#15191c"; P.L = "#dfeef2";
+  let rows = body;
+  if (heads[hair]) {
+    const h = heads[hair].map((r) => [...r]);
+    const put = (y, x, k) => { if (h[y][x] !== ".") h[y][x] = k; };
+    if (beard !== "none") {
+      const k = beard === "stubble" ? "u" : "R";
+      for (const x of beard === "moustache" ? [6, 7, 8, 9] : [4, 5, 6, 7, 8, 9]) put(7, x, k);
+      if (beard !== "moustache") { for (const x of [4, 5, 7, 8]) put(8, x, k); put(8, 6, k === "R" ? "R" : "s"); }
+      if (beard === "full") { h[7][7] = "s"; h[7][8] = "s"; }
+    }
+    if (glasses) { put(5, 3, "F"); for (const y of [5, 6]) for (const [x, k] of [[4, "F"], [5, "L"], [6, "F"], [7, "F"], [8, "L"], [9, "F"]]) put(y, x, k); }
+    rows = [...h.map((r) => r.join("")), "..hhHHHHH...", ...body.slice(10)];
+  }
+  return {
+    idle: sprite([...rows, "..TTT.TTT...", "..TTt.TTt...", "..TTt.TTt...", "..KWWWKWWW.."]),
+    run: [
+      sprite([...rows, ".TTT...TTT..", ".TTt....TTT.", "KKT.....tTWK", "KW.......WW."]),
+      sprite([...rows, "..TTTTTT....", "...TTTTt....", "...TTttW....", "...KWWWW...."]),
+      sprite([...rows, "...TTTTTT...", "..tTT.TTT...", ".WtT...TT...", ".KW....KWW.."]),
+      sprite([...rows, "..TTTTTT....", "...TTTTt....", "...TTttW....", "...KWWWW...."]),
+    ],
+    jump: sprite([...rows, ".TTTT.TTTT..", "TTTt...tTTW.", "WTt.....WWK.", "KW.........."]),
+  };
+}
+export const hero = makeHero(look);
 export const bug = [
   sprite(["...K......K...", "....K....K....", "...BBBKKBBB...", "..BBBBKKBBBB..", ".BBKBBKKBBKBB.", ".BBBBBKKBBBBB.", ".bBBKBKKBKBBb.", "..bBBBKKBBBb..", ".K.bbbbbbbb.K.", "K...K....K...K"]),
   sprite(["..K........K..", "...K......K...", "...BBBKKBBB...", "..BBBBKKBBBB..", ".BBKBBKKBBKBB.", ".BBBBBKKBBBBB.", ".bBBKBKKBKBBb.", "..bBBBKKBBBb..", "..Kbbbbbbbb.K.", "..K..K..K..K.."]),

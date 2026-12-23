@@ -40,7 +40,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   /* Archivo at its narrowest: the lettering of a printed job ticket */
   .narrow { font-stretch: 62%; font-weight: 600; }
 
-  .name { @apply narrow; font-size: 16vw; line-height: 0.92; letter-spacing: -0.015em; }
+  .name { @apply narrow; font-size: 16vw; line-height: 0.92; letter-spacing: -0.015em; margin-left: -0.03em; }
   @media (min-width: 1024px) {
     .name { font-size: min(9.55vw, 138px); white-space: nowrap; }
   }
@@ -52,23 +52,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
   /* One ticket on the board, with the hole it hangs from */
   .ticket {
-    @apply relative flex flex-col justify-between rounded-md bg-ticket text-on-ticket;
-    height: 84px; padding: 8px;
-    -webkit-mask: radial-gradient(circle 5px at calc(100% - 12px) 12px, #0000 calc(100% - 0.75px), #000);
-    mask: radial-gradient(circle 5px at calc(100% - 12px) 12px, #0000 calc(100% - 0.75px), #000);
+    @apply relative rounded bg-ticket text-on-ticket;
+    height: 48px; padding: 6px;
+    -webkit-mask: radial-gradient(circle 4px at calc(100% - 9px) 9px, #0000 calc(100% - 0.75px), #000);
+    mask: radial-gradient(circle 4px at calc(100% - 9px) 9px, #0000 calc(100% - 0.75px), #000);
   }
-  .ticket.open { background: rgb(var(--sheet)); color: rgb(var(--soft)); box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.14); }
-  .ticket .no { @apply narrow tabular-nums; font-size: 24px; line-height: 1; }
-  /* On yellow the ink stays dark blue in both themes */
-  .ticket .stamp, .part .stamp { color: rgb(29 63 187); border-color: rgb(29 63 187); }
-  .ticket .stamp { align-self: center; font-size: 15px; padding: 3px 5px; animation: press 180ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-  @media (min-width: 1024px) {
-    .ticket { height: 98px; padding: 10px; }
-    .ticket .no { font-size: 32px; }
-    .ticket .stamp { font-size: 17px; }
+  .ticket.open { background: none; color: rgb(var(--soft)); box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.3); }
+  .ticket .no { @apply narrow tabular-nums; font-size: 18px; line-height: 1; }
+  .tick { position: absolute; right: 7px; bottom: 7px; width: 14px; fill: none; stroke: rgb(29 63 187); stroke-width: 3.5; animation: tick 200ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both; }
+  @media (min-width: 640px) {
+    .ticket { height: 84px; padding: 10px; }
+    .ticket .no { font-size: 28px; }
+    .tick { right: 10px; bottom: 10px; width: 24px; }
   }
-  @media (min-width: 1280px) {
-    .ticket .stamp { font-size: 21px; padding: 4px 8px; }
+
+  /* The frame every project picture sits in */
+  .picture { @apply flex items-center justify-center rounded-lg bg-tint; padding: 16px; }
+  .picture:has(img) { padding-bottom: 0; }
+  @media (min-width: 640px) {
+    .picture { min-height: 440px; padding: 32px; }
   }
 
   /* One part of the long ticket: notched where it tears from the next */
@@ -81,16 +83,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
       radial-gradient(circle var(--r) at 100% 100%, #0000 calc(100% - 0.75px), #000);
     -webkit-mask: var(--m); -webkit-mask-composite: source-in; mask: var(--m); mask-composite: intersect;
   }
+  /* On yellow the ink stays dark blue in both themes */
+  .part .stamp { color: rgb(29 63 187); border-color: rgb(29 63 187); }
   .part + .part { margin-top: -1px; border-top: 2px dashed rgb(var(--on-ticket) / 0.35); }
   @media (min-width: 1024px) {
     .part + .part { margin: 0 0 0 -1px; border-top: 0; border-left: 2px dashed rgb(var(--on-ticket) / 0.35); }
   }
 }
 
-/* The day plays once: each merged ticket gets its stamp in turn */
-@keyframes press { from { opacity: 0; transform: rotate(-4deg) scale(1.5); } to { opacity: 1; transform: rotate(-4deg); } }
+@keyframes tick { from { opacity: 0; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .ticket .stamp { animation: none; }
+  .tick { animation: none; }
 }

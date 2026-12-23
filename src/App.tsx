@@ -11,6 +11,8 @@ const nav = [
 ];
 
 const wrap = "mx-auto w-full max-w-[1360px] px-6 sm:px-10";
+/* One split for the whole page: labels on the left, content on the right, so every section shares an edge */
+const split = "grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]";
 const ease = "transition-colors duration-150 ease-out";
 
 const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
@@ -76,112 +78,55 @@ function ThemeToggle() {
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-t`} className={`${wrap} py-16 sm:py-24`}>
-      <h2 id={`${id}-t`} className="narrow text-[56px] leading-none sm:text-[80px]">
+    <section id={id} aria-labelledby={`${id}-t`} className={`${wrap} py-12 sm:py-16`}>
+      <h2 id={`${id}-t`} className="narrow text-[48px] leading-none sm:text-[64px]">
         {title}
       </h2>
-      <div className="mt-10 sm:mt-14">{children}</div>
+      <div className="mt-6 sm:mt-8">{children}</div>
     </section>
   );
 }
 
-/* ── Projects: shared words, but each one is laid out around its own visual ── */
+/* ── Projects: one frame for all five; only the picture inside it changes ── */
 
-const Head = ({ p }: { p: Project }) => (
-  <>
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-      <h3 className="narrow text-[40px] leading-none sm:text-[48px]">{p.title}</h3>
-      {p.shipped && <span className="stamp">{p.status}</span>}
-    </div>
-    <p className="mt-3 text-[15px] opacity-75">
-      {p.role}
-      {!p.shipped && `. ${p.status}`}
-    </p>
-  </>
-);
-
-const Points = ({ p }: { p: Project }) => (
-  <ul className="space-y-3 leading-[26px]">
-    {p.built.map((b) => (
-      <li key={b} className="border-t border-[color-mix(in_srgb,currentColor_18%,transparent)] pt-3">{b}</li>
-    ))}
-  </ul>
-);
-
-const Meta = ({ p }: { p: Project }) => (
-  <div className="mt-6 space-y-3 text-[15px] leading-6">
-    {p.stack && <p className="opacity-75">{p.stack.join(", ")}</p>}
-    {p.links && (
-      <p className="flex flex-wrap gap-x-6 gap-y-2">
-        {p.links.map((l) => (
-          <Ext key={l.url} href={l.url}>{l.label}</Ext>
-        ))}
-      </p>
-    )}
-  </div>
-);
-
-const Words = ({ p }: { p: Project }) => (
-  <div>
-    <Head p={p} />
-    <p className="mb-6 mt-5 max-w-[56ch] text-[18px] leading-[28px]">{p.summary}</p>
-    <Points p={p} />
-    <Meta p={p} />
-  </div>
-);
+const pictures: Record<Project["id"], () => JSX.Element> = {
+  boldcreate: LongTicket,
+  "code-studio": Plugs,
+  sidekick: Terminal,
+  streak: Phones,
+  continue: ModelPicker,
+};
 
 function ProjectBlock({ p }: { p: Project }) {
-  switch (p.id) {
-    case "boldcreate":
-      return (
-        <article>
-          <LongTicket />
-          <div className="mt-10 grid gap-x-16 gap-y-8 lg:grid-cols-2">
-            <div>
-              <Head p={p} />
-              <p className="mt-5 max-w-[56ch] text-[18px] leading-[28px]">{p.summary}</p>
-              <Meta p={p} />
-            </div>
-            <Points p={p} />
-          </div>
-        </article>
-      );
-    case "code-studio":
-      return (
-        <article className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[5fr_6fr]">
-          <Words p={p} />
-          <Plugs />
-        </article>
-      );
-    case "sidekick":
-      return (
-        <article className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[7fr_5fr]">
-          <div className="min-w-0 max-lg:order-last">
-            <Terminal />
-          </div>
-          <Words p={p} />
-        </article>
-      );
-    case "streak":
-      // Streak's own colours, in both themes
-      return (
-        <article className="-mx-6 grid gap-x-12 gap-y-10 overflow-hidden bg-[#dbe1ff] px-6 pt-10 text-[#14181a] [--stamp:49_72_133] sm:mx-0 sm:rounded-2xl sm:px-12 sm:pt-14 lg:grid-cols-[5fr_7fr]">
-          <div className="lg:pb-14">
-            <Words p={p} />
-          </div>
-          <div className="self-end">
-            <Phones />
-          </div>
-        </article>
-      );
-    case "continue":
-      return (
-        <article className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[6fr_5fr]">
-          <Words p={p} />
-          <ModelPicker />
-        </article>
-      );
-  }
+  const Picture = pictures[p.id];
+  return (
+    <article className={`${split} border-t-2 border-ink pt-6`}>
+      <div className="lg:sticky lg:top-24 lg:self-start">
+        <h3 className="narrow text-[40px] leading-none">{p.title}</h3>
+        <p className="mt-3 text-[17px] leading-6">{p.role}</p>
+        <p className={`text-[17px] leading-6 ${p.shipped ? "font-medium text-stamp" : "text-soft"}`}>{p.status}</p>
+        {p.stack && <p className="mt-4 max-w-[36ch] text-[15px] leading-6 text-soft">{p.stack.join(", ")}</p>}
+        {p.links && (
+          <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+            {p.links.map((l) => (
+              <Ext key={l.url} href={l.url}>{l.label}</Ext>
+            ))}
+          </p>
+        )}
+      </div>
+      <div className="min-w-0">
+        <div className="picture">
+          <Picture />
+        </div>
+        <p className="mt-6 max-w-[62ch] text-[19px] leading-[30px]">{p.summary}</p>
+        <ul className="mt-5 text-[17px] leading-[26px]">
+          {p.built.map((b) => (
+            <li key={b} className="border-t border-line py-3">{b}</li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
 }
 
 const button =
@@ -223,30 +168,28 @@ export default function App() {
       <main id="top">
         <div className={`${wrap} pb-12 pt-10 sm:pb-16`}>
           <h1 className="name">{profile.name}</h1>
-          <div className="mt-8 grid items-start gap-x-16 gap-y-10 lg:mt-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-            <div>
+          <div className={`${split} mt-8 !gap-y-10 lg:mt-10`}>
+            <div className="flex flex-col">
               <p className="max-w-[34rem] text-[21px] leading-[31px] lg:text-[28px] lg:leading-[38px]">{profile.intro}</p>
               <p className="mt-5 leading-[26px] text-soft">
                 {profile.role} at {experience[0].company}, {profile.location}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mb-10 mt-8 flex flex-wrap gap-3">
                 <a href={`mailto:${profile.email}`} className={`${button} bg-ink text-wall hover:bg-ink/85`}>Email me</a>
                 <a href={profile.resume} target="_blank" rel="noreferrer" className={`${button} bg-tint hover:bg-ink/15`}>Resume</a>
               </div>
               <a
                 href="./game.html"
-                className="group mt-10 block max-w-[34rem] overflow-hidden rounded-lg border-2 border-ink bg-ticket text-on-ticket"
+                className="group flex max-w-[34rem] items-center gap-4 border-y border-line py-4 lg:mt-auto"
               >
-                <img src={gameShot} alt="" width={944} height={392} className="block w-full [image-rendering:pixelated]" />
-                <span className="flex items-center justify-between gap-4 border-t-2 border-ink px-4 py-3">
-                  <span>
-                    <span className="narrow block text-[28px] leading-none">Play my portfolio</span>
-                    <span className="mt-1 block text-[15px] leading-5">Stomp bugs and find my work</span>
-                  </span>
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="shrink-0 transition-transform duration-150 ease-out group-hover:translate-x-1">
-                    <path d="M7 4l13 8-13 8z" />
-                  </svg>
+                <img src={gameShot} alt="" width={216} height={216} className="block h-[72px] w-[72px] rounded-lg [image-rendering:pixelated]" />
+                <span className="flex-1">
+                  <span className="block font-medium">Play my portfolio</span>
+                  <span className="block text-[15px] leading-6 text-soft">The same work, as a small platform game</span>
                 </span>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="shrink-0 transition-transform duration-150 ease-out group-hover:translate-x-1">
+                  <path d="M7 4l13 8-13 8z" />
+                </svg>
               </a>
             </div>
             <Board />
@@ -254,13 +197,13 @@ export default function App() {
         </div>
 
         <Section id="experience" title="Experience">
-          <div className="space-y-14">
+          <div className="space-y-12">
             {experience.map((job, i) => (
-              <article key={job.company} className="grid gap-x-16 gap-y-5 border-t-2 border-ink pt-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+              <article key={job.company} className={`${split} border-t-2 border-ink pt-6`}>
                 <div>
-                  <h3 className="text-[22px] font-semibold leading-7">{job.company}</h3>
-                  <p className="mt-1 text-[17px]">{job.title}</p>
-                  <p className="mt-3 text-[15px] leading-6 text-soft">
+                  <h3 className="narrow text-[32px] leading-none">{job.company}</h3>
+                  <p className="mt-3 text-[17px] leading-6">{job.title}</p>
+                  <p className="text-[17px] leading-6 text-soft">
                     {job.period}
                     {job.place && <span className="block">{job.place}</span>}
                   </p>
@@ -279,26 +222,26 @@ export default function App() {
         </Section>
 
         <Section id="projects" title="Projects">
-          <div className="space-y-24 sm:space-y-32">
+          <div className="space-y-16 sm:space-y-20">
             {projects.map((p) => (
               <ProjectBlock key={p.id} p={p} />
             ))}
           </div>
         </Section>
 
-        <Section id="skills" title="Skills">
+        <Section id="skills" title="Skills and education">
           <dl className="border-t-2 border-ink">
             {skills.map(([k, v]) => (
-              <div key={k} className="grid gap-x-16 gap-y-1 border-b border-line py-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-                <dt className="text-soft">{k}</dt>
-                <dd className="text-[18px] leading-[28px]">{v}</dd>
+              <div key={k} className={`${split} !gap-y-1 border-b border-line py-4`}>
+                <dt className="text-[17px] leading-[26px] text-soft">{k}</dt>
+                <dd className="text-[17px] leading-[26px]">{v}</dd>
               </div>
             ))}
-            <div className="grid gap-x-16 gap-y-1 py-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-              <dt className="text-soft">Education</dt>
-              <dd className="text-[18px] leading-[28px]">
+            <div className={`${split} !gap-y-1 py-4`}>
+              <dt className="text-[17px] leading-[26px] text-soft">Education</dt>
+              <dd className="text-[17px] leading-[26px]">
                 {education.degree}
-                <span className="block text-[16px] text-soft">
+                <span className="block text-soft">
                   {education.school}, {education.period}, CGPA {education.cgpa}
                 </span>
               </dd>
@@ -308,9 +251,9 @@ export default function App() {
       </main>
 
       {/* The last ticket on the board */}
-      <section id="contact" aria-labelledby="contact-t" className="mt-8 bg-ticket text-on-ticket">
-        <div className={`${wrap} pb-8 pt-16 sm:pt-24`}>
-          <h2 id="contact-t" className="narrow text-[56px] leading-none sm:text-[80px]">Contact</h2>
+      <section id="contact" aria-labelledby="contact-t" className="mt-12 bg-ticket text-on-ticket">
+        <div className={`${wrap} pb-8 pt-12 sm:pt-16`}>
+          <h2 id="contact-t" className="narrow text-[48px] leading-none sm:text-[64px]">Contact</h2>
           <p className="mt-6 max-w-[44ch] text-[19px] leading-[30px]">
             The best way to reach me is email. I also read messages on LinkedIn.
           </p>

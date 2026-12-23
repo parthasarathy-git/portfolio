@@ -8,33 +8,38 @@ import quit from "./assets/streak-quit.webp";
 
 const merged = board.tickets - board.open.length;
 
+const Tick = () => (
+  <svg viewBox="0 0 20 16" className="tick" aria-hidden="true">
+    <path d="M2 8l5.5 5.5L18 2.5" />
+  </svg>
+);
+
 export function Board() {
-  let stamped = 0;
   return (
     <figure>
       <div
         role="img"
-        aria-label={`A board of ${board.tickets} tickets: ${merged} stamped merged, ${board.open.length} still open`}
-        className="grid grid-cols-5 gap-1.5 sm:grid-cols-7 sm:gap-2"
+        aria-label={`A board of ${board.tickets} tickets: ${merged} merged, ${board.open.length} still open`}
+        className="grid grid-cols-7 gap-1.5 sm:gap-2"
       >
         {Array.from({ length: board.tickets }, (_, i) => {
           const open = board.open.includes(i + 1);
           return (
             <div key={i} aria-hidden="true" className={`ticket ${open ? "open" : ""}`}>
               <span className="no">{i + 1}</span>
-              {open ? (
-                <span className="self-center pb-1 text-[13px] leading-none lg:text-[15px]">Open</span>
-              ) : (
-                <span className="stamp" style={{ animationDelay: `${300 + stamped++ * 45}ms` }}>
-                  Merged
-                </span>
-              )}
+              {!open && <Tick />}
             </div>
           );
         })}
       </div>
-      <figcaption className="mt-4 text-sm leading-5 text-soft">
-        A typical day, illustrated: {board.tickets} tickets in, about 80% merged the same day without reviewer changes
+      <figcaption className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] leading-6">
+        <span className="flex items-center gap-2">
+          <i className="h-4 w-4 rounded-sm bg-ticket" /> {merged} merged the same day, no reviewer changes
+        </span>
+        <span className="flex items-center gap-2">
+          <i className="h-4 w-4 rounded-sm border border-ink/40" /> {board.open.length} still open
+        </span>
+        <span className="text-soft">A typical day, illustrated</span>
       </figcaption>
     </figure>
   );
@@ -44,11 +49,11 @@ export function Board() {
 
 export function CostBars() {
   return (
-    <figure className="mt-10 max-w-[640px]">
-      <figcaption className="text-[17px] font-medium">
+    <figure className="mt-8">
+      <figcaption className="text-[19px] leading-[30px]">
         I cut LLM costs by 30% by changing how the agent harness uses models
       </figcaption>
-      <div className="mt-4 grid grid-cols-[56px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 text-[15px]">
+      <div className="mt-3 grid grid-cols-[56px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 text-[15px]">
         <span className="text-soft">Before</span>
         <div className="h-8 rounded bg-tint" />
         <span>After</span>
@@ -70,14 +75,14 @@ const parts = [
 
 export function LongTicket() {
   return (
-    <ol className="grid lg:grid-cols-[1fr_1fr_1fr_1fr_1.35fr]" aria-label="How a ticket becomes a pull request">
+    <ol className="grid w-full lg:grid-cols-[1fr_1fr_1fr_1fr_1.15fr]" aria-label="How a ticket becomes a pull request">
       {parts.map(([title, text], i) => (
-        <li key={title} className="part flex min-h-[112px] items-start justify-between gap-4 px-6 py-6 lg:min-h-[176px]">
+        <li key={title} className="part flex min-h-[112px] items-start justify-between gap-4 px-5 py-5 lg:min-h-[216px] lg:flex-col">
           <div>
-            <p className="narrow text-[32px] leading-none">{title}</p>
-            <p className="mt-3 max-w-[24ch] text-[15px] leading-[22px]">{text}</p>
+            <p className="narrow text-[28px] leading-none">{title}</p>
+            <p className="mt-3 max-w-[24ch] text-[15px] leading-[21px]">{text}</p>
           </div>
-          {i === parts.length - 1 && <span className="stamp mt-1 !text-[24px] lg:self-end">Merged</span>}
+          {i === parts.length - 1 && <span className="stamp !text-[24px]">Merged</span>}
         </li>
       ))}
     </ol>
@@ -89,7 +94,7 @@ export function LongTicket() {
 export function Plugs() {
   const ys = [54, 118, 182, 246];
   return (
-    <svg viewBox="0 0 560 300" className="w-full" role="img" aria-label="An AI agent in Code Studio connected through four MCP servers to external tools and services">
+    <svg viewBox="0 0 560 300" className="w-full max-w-[620px]" role="img" aria-label="An AI agent in Code Studio connected through four MCP servers to external tools and services">
       <rect x="1" y="1" width="188" height="298" rx="12" className="fill-sheet stroke-ink/20" strokeWidth="2" />
       <text x="24" y="42" fontSize="20" fontWeight="600" className="fill-ink">Code Studio</text>
       <rect x="24" y="118" width="142" height="64" rx="8" className="fill-ink" />
@@ -102,7 +107,7 @@ export function Plugs() {
           <path d={`M384 ${y - 9} h24 M384 ${y + 9} h24`} className="stroke-ink" strokeWidth="5" />
         </g>
       ))}
-      <rect x="400" y="16" width="159" height="268" rx="12" className="fill-tint" />
+      <rect x="400" y="16" width="159" height="268" rx="12" className="fill-sheet stroke-ink/20" strokeWidth="2" />
       <text x="480" y="134" textAnchor="middle" fontSize="20" fontWeight="500" className="fill-ink">
         <tspan x="480">Developer</tspan>
         <tspan x="480" dy="26">tools and</tspan>
@@ -128,8 +133,8 @@ const session: [string, string][] = [
 
 export function Terminal() {
   return (
-    <figure>
-      <div className="rounded-xl bg-[#121516] p-5 font-mono text-[13px] leading-6 sm:p-7 sm:text-[14px] sm:leading-7 dark:ring-1 dark:ring-line">
+    <figure className="w-full">
+      <div className="rounded-lg bg-[#121516] p-5 font-mono text-[13px] leading-6 sm:px-7 sm:py-5 sm:text-[14px] sm:leading-[26px]">
         <p className="text-[#dfe3e4]">
           <span className="text-[#9aa4a7]">~/demo $</span> sidekick -p "Tidy up the project"
         </p>
@@ -156,11 +161,11 @@ const shots = [
 
 export function Phones() {
   return (
-    <div className="flex justify-center gap-3 sm:gap-5">
+    <div className="flex w-full max-w-[660px] justify-center gap-3 self-end sm:gap-6">
       {shots.map(([src, alt], i) => (
         <div
           key={alt}
-          className={`aspect-[600/1180] min-w-0 flex-1 overflow-hidden rounded-t-[20px] border-x-[5px] border-t-[5px] border-[#14181a] bg-[#14181a] sm:rounded-t-[28px] sm:border-x-[7px] sm:border-t-[7px] ${
+          className={`aspect-[600/1080] min-w-0 flex-1 overflow-hidden rounded-t-[20px] border-x-[5px] border-t-[5px] border-[#14181a] bg-[#14181a] sm:rounded-t-[28px] sm:border-x-[7px] sm:border-t-[7px] ${
             i === 2 ? "hidden sm:block" : ""
           }`}
         >
@@ -205,8 +210,8 @@ export function ModelPicker() {
     return hits ? [{ name, hits }] : [];
   });
   return (
-    <figure>
-      <div className="rounded-xl border border-line bg-sheet p-3">
+    <figure className="w-full max-w-[520px]">
+      <div className="rounded-lg bg-sheet p-3">
         <label htmlFor="model-search" className="sr-only">Search models</label>
         <input
           id="model-search"

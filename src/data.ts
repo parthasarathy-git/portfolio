@@ -56,7 +56,7 @@ export const projects: Project[] = [
     status: "In production",
     shipped: true,
     summary:
-      "An AI developer platform: a Tauri desktop app, a CLI and a cloud agent. The ticket above is the pipeline I built for it.",
+      "An AI developer platform: a Tauri desktop app, a CLI and a cloud agent. The ticket shows the pipeline I built for it.",
     built: [
       "The integrated terminal, which runs commands locally or through the cloud agent and streams the output live",
       "Custom agents, each with its own system prompt, tools and capabilities, and @\u2011mentions that attach project files to a prompt",

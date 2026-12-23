@@ -50,7 +50,7 @@ for (const p of projects) {
   cards[p.id] = entry(
     p.title,
     `${p.role}. ${p.status}`,
-    para(p.summary.replace(" The ticket above is the pipeline I built for it.", " I built its bug-fix pipeline.")) +
+    para(p.summary.replace(" The ticket shows the pipeline I built for it.", " I built its bug-fix pipeline.")) +
       (extra[p.id] ?? "") + list(p.built) + (p.stack ? `<p class="stack">${esc(p.stack.join(", "))}</p>` : "") + (p.links ? links(p.links) : ""),
   );
 }
