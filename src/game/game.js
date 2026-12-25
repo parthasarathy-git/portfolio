@@ -9,7 +9,10 @@ const canvas = $("#stage");
 const g = canvas.getContext("2d");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const touch = matchMedia("(pointer: coarse)").matches;
-const PIXEL = '"Jersey 10", monospace';
+const DOTS = '900 1px "Doto Variable"', SANS = '600 1px "Archivo Variable"';
+// The world is drawn here at one pixel per dot
+const world = document.createElement("canvas");
+const p = world.getContext("2d");
 
 /* ── State ── */
 
@@ -143,7 +146,7 @@ function step(dt) {
   const near = Math.abs(cx - FLAG * T) < 10;
   if (near && !won) {
     won = true; release(); note(392, 523, 659, 784);
-    if (!still) for (let i = 0; i < 44; i++) bits.push({ x: FLAG * T, y: GROUND - 100, vx: (Math.random() - 0.5) * 220, vy: -Math.random() * 180, c: i % 3 ? "#f6c927" : "#f4f1e8" });
+    if (!still) for (let i = 0; i < 44; i++) bits.push({ x: FLAG * T, y: GROUND - 100, vx: (Math.random() - 0.5) * 220, vy: -Math.random() * 180, c: i % 3 ? "#ffffff" : "#d71921" });
     setTimeout(() => !paused() && openCard("contact"), 1100);
   } else if (near && !atFlag && flag >= 1) openCard("contact");
   atFlag = near;
@@ -165,162 +168,156 @@ function travel(id) {
 
 /* ── Drawing ── */
 
-let scale = 3, W = 400, H = 224;
+let scale = 3, css = 1, W = 400, H = 224, mask;
 function resize() {
   const d = Math.min(3, devicePixelRatio || 1);
   canvas.width = innerWidth * d; canvas.height = innerHeight * d;
-  // Whole-number scale keeps every pixel square
-  scale = Math.max(1, Math.floor(Math.min(canvas.height / 212, canvas.width / 190)));
-  W = canvas.width / scale; H = canvas.height / scale;
+  scale = Math.max(2, Math.floor(Math.min(canvas.height / 212, canvas.width / 190)));
+  css = d / scale; // one CSS pixel, in world pixels
+  W = world.width = Math.ceil(canvas.width / scale); H = world.height = Math.ceil(canvas.height / scale);
+  // Everything but a round hole per world pixel
+  const tile = document.createElement("canvas"), t = tile.getContext("2d");
+  tile.width = tile.height = scale;
+  t.fillRect(0, 0, scale, scale); t.globalCompositeOperation = "destination-out";
+  t.beginPath(); t.arc(scale / 2, scale / 2, scale * 0.47, 0, 7); t.fill();
+  mask = g.createPattern(tile, "repeat");
 }
-const snap = (v) => Math.round(v * scale) / scale;
-const box = (c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
-function text(s, x, y, size, color, align = "center", weight = 400) {
-  g.font = `${weight} ${size}px ${PIXEL}`; g.textAlign = align; g.fillStyle = color; g.fillText(s, x, y);
-}
-function flagText(s, x, y, size, ink, paper) {
-  g.font = `400 ${size}px ${PIXEL}`;
-  const w = g.measureText(s).width + 8;
-  box(paper, x - w / 2, y - size, w, size + 5); text(s, x, y, size, ink, "center");
+const box = (c, x, y, w, h) => { p.fillStyle = c; p.fillRect(Math.round(x), Math.round(y), w, h); };
+/** Words wait until the dots are down. Sizes are CSS pixels, places are world pixels. */
+let words = [];
+const say = (s, x, y, size, { font = SANS, color = "#fff", align = "center", plate } = {}) => words.push({ s, x, y, size: size * css, font, color, align, plate });
+function setWords(dx, dy) {
+  for (const { s, x, y, size, font, color, align, plate } of words) {
+    g.font = font.replace("1px", `${size}px`); g.textAlign = align;
+    const X = x + dx, Y = y + dy;
+    if (plate) {
+      const w = g.measureText(s).width + size * 1.1;
+      g.fillStyle = plate; g.beginPath(); g.roundRect(X - w / 2, Y - size * 1.12, w, size * 1.6, size * 0.8); g.fill();
+    }
+    g.fillStyle = color; g.fillText(s, X, Y);
+  }
+  words = [];
 }
 function sign(x, lines) {
-  g.font = `400 11px ${PIXEL}`;
-  const w = Math.max(...lines.map((l) => g.measureText(l).width)) + 12, h = lines.length * 10 + 6;
-  box("#7a5636", x - 2, GROUND - 24, 4, 24); box("#1b2126", x - w / 2 - 1, GROUND - 24 - h - 1, w + 2, h + 2); box("#f4e6c3", x - w / 2, GROUND - 24 - h, w, h);
-  lines.forEach((l, i) => text(l, x, GROUND - 24 - h + 11 + i * 10, 11, "#1b2126"));
+  const size = 15 * css, h = (lines.length * 20 + 16) * css;
+  g.font = SANS.replace("1px", `${size}px`);
+  const w = Math.ceil(Math.max(...lines.map((l) => g.measureText(l).width)) + 24 * css);
+  box("#7c7c81", x - 1, GROUND - 22, 2, 22);
+  boards.push([x - w / 2, GROUND - 22 - h, w, h]);
+  lines.forEach((l, i) => say(l, x, GROUND - 22 - h + (23 + i * 20) * css, 15, { color: "#000" }));
 }
+let boards = [];
 
 function draw() {
   const groundRoom = H > 300 ? Math.max(48, H * 0.3) : 36;
-  const lift = H - groundRoom - GROUND;
-  const target = Math.max(0, Math.min(LENGTH * T - W, me.x - W * (titled ? 0.72 : 0.4)));
-  cam = cam === null || titled ? target : cam + (target - cam) * 0.16;
-  if (titled) cam = me.x - W * (W > 300 ? 0.66 : 0.45);
-  const L = art.light(Math.max(0, Math.min(1, me.x / (LENGTH * T))));
+  const lift = Math.round(H - groundRoom - GROUND);
+  const target = Math.max(0, Math.min(LENGTH * T - W, me.x - W * 0.4));
+  cam = titled ? me.x - W * (W > 300 ? 0.66 : 0.45) : cam === null ? target : cam + (target - cam) * 0.16;
+  const left = Math.round(cam);
 
-  g.setTransform(scale, 0, 0, scale, 0, 0);
-  g.imageSmoothingEnabled = false;
+  p.setTransform(1, 0, 0, 1, 0, 0);
+  p.imageSmoothingEnabled = false;
+  box("#0d0d0f", 0, 0, W, H);
 
-  // Sky in flat bands
-  const horizon = GROUND + lift - 34;
-  for (let i = 0; i < 9; i++) {
-    const y = Math.floor((horizon / 9) * i);
-    g.fillStyle = `color-mix(in srgb, ${L.low} ${(i / 8) ** 1.5 * 100}%, ${L.top})`;
-    g.fillRect(0, y, W, horizon / 9 + 2);
-  }
-  if (L.night) {
-    g.globalAlpha = L.night;
-    for (let i = 0; i < 60; i++) box("#f4f1e8", (i * 97.3) % W, (i * 53.7) % (horizon * 0.75), i % 7 ? 1 : 2, i % 7 ? 1 : 2);
-    g.globalAlpha = 1;
-  }
-  // Sun goes down into the sea by the end of the projects
-  const sunY = horizon - (titled && W < 300 ? 60 : 130) + Math.max(0, L.t - 0.3) * 330;
-  g.fillStyle = L.t > 0.5 ? "#f7d27a" : "#fff0b8";
-  for (let i = -14; i < 14; i++) { const r = Math.floor(Math.sqrt(202 - i * i)); if (sunY + i < horizon) g.fillRect(Math.floor(W * 0.78) - r, Math.floor(sunY) + i, r * 2, 1); }
-  // Clouds
-  g.globalAlpha = 0.75 * (1 - L.night * 0.8);
-  for (let i = 0; i < 6; i++) {
-    const x = (((i * 143 - cam * 0.12 - (still ? 0 : time * 3)) % (W + 160)) + W + 160) % (W + 160) - 80, y = horizon - 92 + ((i * 37) % 44);
-    if (titled && x < W * 0.6) continue;
-    box("#fff", x, y, 44, 6); box("#fff", x + 8, y - 5, 24, 5); box("#fff", x - 6, y + 4, 30, 4);
-  }
-  g.globalAlpha = 1;
-  // City across the water, then the sea
+  // Stars, the moon and a far skyline
+  const horizon = GROUND + lift - 20;
+  for (let i = 0; i < 70; i++) box(i % 6 ? "#34343a" : "#7c7c81", (((i * 97 - cam * 0.05) % W) + W) % W, (i * 53.7) % (horizon * 0.8), 1, 1);
+  const mx = Math.round(W * 0.8), my = Math.max(26, horizon - 128);
+  if (!titled) for (let i = -15; i < 15; i++) { const r = Math.floor(Math.sqrt(230 - i * i)); for (let k = -r; k < r; k++) if (k > 3 - i * 0.4 || (k + i) % 2) box(k > 3 - i * 0.4 ? "#56565c" : "#26262a", mx + k, my + i, 1, 1); }
   for (let i = 0; i < 60; i++) {
-    const x = i * 26 - cam * 0.25;
+    const x = i * 26 - cam * 0.25, h = 12 + ((i * 31) % 26);
     if (x < -30 || x > W) continue;
-    const h = 12 + ((i * 31) % 26);
-    box(L.far, x, horizon - h, 18 + ((i * 13) % 9), h);
-    if (L.night > 0.3) for (let k = 0; k < 3; k++) if ((i + k) % 2) box("#ffd873", x + 4 + k * 5, horizon - h + 5 + k * 3, 2, 2);
+    box("#18181b", x, horizon - h, 18 + ((i * 13) % 9), h + 20);
+    for (let k = 0; k < 3; k++) if ((i + k) % 2) box("#45454b", x + 4 + k * 5, horizon - h + 5 + k * 3, 1, 1);
   }
-  box(L.sea, 0, horizon, W, H - horizon);
-  for (let i = 0; i < 40; i++) box("rgb(255 255 255 / 0.25)", (((i * 61 - cam * 0.45 + (still ? 0 : Math.sin(time + i) * 4)) % (W + 20)) + W + 20) % (W + 20) - 10, horizon + 4 + ((i * 7) % 26), 9, 1);
 
-  g.save();
-  g.translate(-snap(cam), Math.round(lift));
-
-  // Scenery standing on the beach
+  p.translate(-left, lift);
   const near = (x, w = 200) => x + w > cam && x - 60 < cam + W;
-  for (const [x, h] of [[1, 70], [22, 58], [32, 76], [50, 64], [63, 72], [73, 60], [105, 74], [115, 56], [131, 72], [143, 60], [153, 78], [166, 64], [178, 76], [189, 58], [205, 72], [226, 66]]) near(x * T, 40) && !(titled && W < 300) && art.palm(g, x * T, GROUND, h);
-  if (near(8 * T)) art.auto(g, 8.5 * T, GROUND);
-  if (near(36 * T)) art.campus(g, 36.5 * T, GROUND, L.night);
-  if (near(79 * T)) art.office(g, 80 * T, GROUND, L.night);
-  if (near(219 * T, 60)) art.lighthouse(g, 219 * T, GROUND, L.night, time, still);
-  else if (L.night > 0.3 && cam + W > 196 * T) art.lighthouse(g, 219 * T, GROUND, L.night, time, still);
+  if (near(219 * T, 60) || cam + W > 196 * T) art.lighthouse(p, 219 * T, GROUND, time, still);
+  if (near(36 * T)) art.campus(p, 36.5 * T, GROUND);
+  if (near(79 * T)) art.office(p, 80 * T, GROUND);
+  for (const [x, h] of [[1, 70], [22, 58], [32, 76], [50, 64], [63, 72], [73, 60], [105, 74], [115, 56], [131, 72], [143, 60], [153, 78], [166, 64], [178, 76], [189, 58], [205, 72], [226, 66]]) near(x * T, 40) && !(titled && W < 300) && art.palm(p, x * T, GROUND, h);
+  if (near(8 * T)) art.auto(p, 8.5 * T, GROUND);
 
   // Names of the places, up in the sky
+  const wide = innerWidth > 620;
   if (!titled) {
-    const ink = L.night > 0.35 || L.t > 0.66 ? "#fffdf5" : "#1b2126";
-    const big = (s, sub, x) => { if (!near(x - 100, 400)) return; text(s, x, 34, 34, ink, "left"); sub && text(sub, x, 47, 12, ink, "left"); };
-    big("Parthasarathy M", "Software engineer, AI agents and developer tools", 4 * T);
+    const big = (s, sub, x) => {
+      if (!near(x - 100, 500)) return;
+      const y = -lift + (wide ? 150 : 116) * css;
+      say(s, x, y, wide ? 88 : 46, { font: DOTS, align: "left" });
+      say(sub, x, y + (wide ? 42 : 26) * css, wide ? 18 : 14, { color: "#b4b4b8", align: "left" });
+    };
+    big(profile.name, "Software engineer, AI agents and developer tools", 4 * T);
     big("College", education.period, 36 * T);
     big("Syncfusion", experience[0].period, 73 * T);
     big("Projects", "Two at work, two of my own, one open source", 107 * T);
     big("Skills", "Each block is a set of tools", 168 * T);
     big("Contact", "Raise the flag", 203 * T);
+    if (near(17 * T)) sign(20.4 * T, touch ? ["Hold the arrows to run", "Tap Jump under a", "white block"] : ["Arrow keys to run", "Space to jump", "Hit white blocks", "from below"]);
   }
-  if (!titled && near(17 * T)) sign(20.4 * T, touch ? ["Hold the arrows to run", "Tap Jump under a", "yellow block"] : ["Arrow keys to run", "Space to jump", "Hit yellow blocks", "from below"]);
   if (near(60 * T)) sign(64.4 * T, ["Mind the gap"]);
   if (near(75 * T)) sign(75 * T, ["Bugs ahead", "Stomp one to", "merge a fix"]);
 
-  // Ground: beach sand over red earth
+  // Ground: a bright edge over scattered dots
   const edges = [0, ...gaps.flat(), LENGTH + 40];
   for (let i = 0; i < edges.length; i += 2) {
     const a = edges[i] === 0 ? -60 * T : edges[i] * T, b = edges[i + 1] * T;
-    const x0 = Math.max(a, cam - 20), x1 = Math.min(b, cam + W + 20);
+    const x0 = Math.max(a, left - 20), x1 = Math.min(b, left + W + 20);
     if (x1 <= x0) continue;
-    box("#a4533a", x0, GROUND, x1 - x0, H);
-    box("#efd49a", x0, GROUND, x1 - x0, 7); box("#d9b774", x0, GROUND + 7, x1 - x0, 2);
+    box("#000", x0, GROUND, x1 - x0, H); box("#ffffff", x0, GROUND, x1 - x0, 1); box("#45454b", x0, GROUND + 2, x1 - x0, 1);
     for (let x = Math.floor(x0 / T); x < x1 / T; x++) {
-      if (x * T < a || x * T + 9 > b) continue;
-      box("#8d4330", x * T + speck(x + 9) * 8, GROUND + 15 + speck(x) * 14, 7, 3);
-      box("#b8664a", x * T + ((x * 3) % 6), GROUND + 36 + speck(x + 0.5) * 26, 5, 3);
-      box("#d9b774", x * T + ((x * 7) % 11), GROUND + 3, 2, 1);
+      if (x * T < a || x * T + 12 > b) continue;
+      for (let k = 0; k < 4; k++) box(k ? "#26262a" : "#45454b", x * T + speck(x + k * 9) * 12, GROUND + 6 + k * 9 + speck(x + k) * 8, k ? 1 : 2, 1);
     }
   }
-  for (const [x, y, w] of ledges) if (near(x * T, w * T)) for (let i = 0; i < w; i++) {
-    box("#1b2126", (x + i) * T, y * T, T, 9); box("#2f8f86", (x + i) * T + (i ? 0 : 1), y * T + 1, T - (i && i < w - 1 ? 1 : 2), 7); box("#5fb8ac", (x + i) * T + 1, y * T + 1, T - 2, 2);
-  }
+  for (const [x, y, w] of ledges) if (near(x * T, w * T)) { box("#b4b4b8", x * T, y * T, w * T, 2); box("#45454b", x * T + 1, y * T + 3, w * T - 2, 2); }
 
   // Flag
   const fx = FLAG * T;
   if (near(fx)) {
-    box("#1b2126", fx - 1, GROUND - 112, 3, 112); box("#f6c927", fx - 3, GROUND - 117, 7, 6);
-    const fy = GROUND - 30 - flag * 78;
-    box("#1b2126", fx + 2, fy - 1, 46, 20); box(won ? "#f6c927" : "#f4f1e8", fx + 2, fy, 45, 18);
-    text(won ? "Merged" : "Open", fx + 24, fy + 13, 13, won ? "#1d3fbb" : "#56616a", "center");
+    const fy = GROUND - 30 - Math.round(flag * 78);
+    box("#7c7c81", fx, GROUND - 112, 2, 112); box("#ffffff", fx - 1, GROUND - 116, 4, 4); box(won ? "#d71921" : "#34343a", fx + 2, fy, 46, 18);
+    say(won ? "Merged" : "Open", fx + 25, fy + 9 + 6 * css, 17);
   }
 
-  for (const s of stubs) if (!s.got && near(s.x, 10)) g.drawImage(art.ticket, s.x, snap(s.y + (still ? 0 : Math.sin(time * 3 + s.x) * 1.5)));
+  for (const s of stubs) if (!s.got && near(s.x, 10)) p.drawImage(art.ticket, s.x, Math.round(s.y + (still ? 0 : Math.sin(time * 3 + s.x) * 1.5)));
 
   for (const b of boxes) {
     if (!near(b.x, 16)) continue;
     const y = b.y - Math.round(Math.sin(b.bump * Math.PI) * 5);
-    box("#1b2126", b.x, y, T, T); box(b.hit ? "#f4f1e8" : "#f6c927", b.x + 1, y + 1, T - 2, T - 2);
-    box(b.hit ? "#d5d0c0" : "#d9a80f", b.x + 1, y + 13, T - 2, 2);
-    if (b.hit) { g.fillStyle = "#1d3fbb"; for (const [x, k] of [[4, 7], [5, 8], [6, 9], [7, 8], [8, 7], [9, 6], [10, 5]]) g.fillRect(b.x + x, y + k, 2, 2); }
-    else { box("#1b2126", b.x + 7, y + 3, 2, 6); box("#1b2126", b.x + 7, y + 10, 2, 2); }
-    flagText(b.label, b.x + 8, y - 8, 11, "#1b2126", "#fffdf5");
+    // Corners off, so the block reads as rounded
+    const c = b.hit ? "#45454b" : "#ffffff";
+    box(c, b.x + 2, y, T - 4, T); box(c, b.x, y + 2, T, T - 4); box(c, b.x + 1, y + 1, T - 2, T - 2);
+    if (b.hit) for (const [x, k] of [[4, 7], [5, 8], [6, 9], [7, 8], [8, 7], [9, 6], [10, 5]]) box("#fff", b.x + x, y + k, 2, 2);
+    else { box("#000", b.x + 7, y + 3, 2, 6); box("#000", b.x + 7, y + 11, 2, 2); }
+    say(b.label, b.x + 8, y - 12 * css, 15, { plate: "#000" });
   }
 
   for (const c of crawlers) {
-    if (c.dead) { const a = time - c.dead; if (a < 0.4) g.drawImage(art.bug[0], c.x, GROUND - 4, 14, 4); continue; }
-    if (near(c.x, 14)) g.drawImage(art.bug[Math.floor(time * 6) % 2], snap(c.x), GROUND - 10);
+    if (c.dead) { const a = time - c.dead; if (a < 0.4) p.drawImage(art.bug[0], Math.round(c.x), GROUND - 4, 14, 4); continue; }
+    if (near(c.x, 14)) p.drawImage(art.bug[Math.floor(time * 6) % 2], Math.round(c.x), GROUND - 10);
   }
 
   // Player: blinks while recovering from a bite
   if (!(me.hurt && Math.floor(time * 14) % 2)) {
     const s = !me.ground ? art.hero.jump : me.step ? art.hero.run[Math.floor(me.step / 11) % 4] : art.hero.idle;
-    g.save(); g.translate(snap(me.x + me.w / 2), snap(me.y)); g.scale(me.face, 1); g.drawImage(s, -6, 0); g.restore();
+    p.save(); p.translate(Math.round(me.x + me.w / 2), Math.round(me.y)); p.scale(me.face, 1); p.drawImage(s, -6, 0); p.restore();
   }
 
-  for (const f of floats) {
-    const a = time - f.at; if (a > 1.4) continue;
-    g.save(); g.translate(f.x, f.y - Math.min(18, a * 60)); g.rotate(-0.07);
-    box("#1d3fbb", -21, -11, 42, 15); box("#fffdf5", -20, -10, 40, 13); text("Merged", 0, 1, 13, "#1d3fbb", "center"); g.restore();
-  }
-  for (const b of bits) if (b.y < GROUND + 60) box(b.c, b.x, b.y, 4, 3);
-  g.restore();
+  for (const f of floats) { const a = time - f.at; if (a < 1.4) say("Merged", f.x, f.y - Math.min(18, a * 60), 16, { plate: "#fff", color: "#000" }); }
+  for (const b of bits) if (b.y < GROUND + 60) box(b.c, b.x, b.y, 3, 3);
+
+  // Down onto the screen: the world as dots, then the words
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.imageSmoothingEnabled = false;
+  g.drawImage(world, 0, 0, W * scale, H * scale);
+  g.fillStyle = mask; g.fillRect(0, 0, canvas.width, canvas.height);
+  g.setTransform(scale, 0, 0, scale, 0, 0);
+  g.fillStyle = "#fff";
+  for (const [x, y, w, h] of boards) { g.beginPath(); g.roundRect(x - left, y + lift, w, h, 12 * css); g.fill(); }
+  boards = [];
+  setWords(-left, lift);
 
   const here = zones.findLast((z) => me.x >= (z.x - 3) * T) ?? zones[0];
   if (here.id !== shownZone) {
@@ -370,8 +367,8 @@ document.querySelectorAll("#pad button").forEach((b) => {
   b.addEventListener("contextmenu", (e) => e.preventDefault());
 });
 
-$("#title h1").textContent = profile.name.replace(/ (?=\S+$)/, "\u00a0");
-$("#pitch").textContent = "I build AI agents and developer tools. Run through my work, stomp a few bugs, and open the yellow blocks.";
+$("#title h1").textContent = profile.name;
+$("#pitch").textContent = "I build AI agents and developer tools. Run through my work, stomp a few bugs, and open the white blocks.";
 $("#help").textContent = touch ? "Run and jump with the on-screen buttons" : "Arrow keys to run, Space to jump";
 for (const z of zones) {
   const b = Object.assign(document.createElement("button"), { type: "button", textContent: z.name });
@@ -396,7 +393,7 @@ document.body.classList.add("titled");
 count();
 resize();
 addEventListener("resize", resize);
-document.fonts.load(`400 24px ${PIXEL}`).finally(() => requestAnimationFrame((t) => { last = t; frame(t); }));
+Promise.all([DOTS, SANS].map((f) => document.fonts.load(f.replace("1px", "24px")))).finally(() => requestAnimationFrame((t) => { last = t; frame(t); }));
 
 // For the automated play-through
 window.game = { me, keys, press, boxes, stubs, crawlers, travel, get won() { return won; } };

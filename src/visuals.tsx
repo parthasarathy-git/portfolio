@@ -7,21 +7,19 @@ import quit from "./assets/streak-quit.webp";
 
 export function CostBars() {
   return (
-    <figure className="mt-10">
-      <figcaption className="text-[20px] leading-[31px]">
-        I cut LLM costs by 30% by changing how the agent harness uses models
-      </figcaption>
-      <div className="mt-4 grid grid-cols-[56px_minmax(0,1fr)] items-center gap-x-4 gap-y-2">
-        <span className="text-blush">Before</span>
-        <div className="h-9 bg-[#8d3f9e]" />
+    <figure>
+      <figcaption>I cut LLM costs by 30% by changing how the agent harness uses models</figcaption>
+      <div className="cost">
+        <span>Before</span>
+        <i />
         <span>After</span>
-        <div className="h-9 w-[70%] bg-mango" />
+        <i className="after" />
       </div>
     </figure>
   );
 }
 
-/* ── Boldcreate: the pipeline as one long ticket ── */
+/* ── Boldcreate: a ticket's way through the pipeline ── */
 
 const parts = [
   ["QA ticket", "Filed in BoldDesk, sent on by webhook"],
@@ -33,14 +31,11 @@ const parts = [
 
 export function Pipeline() {
   return (
-    <ol className="grid w-full lg:grid-cols-5" aria-label="How a ticket becomes a pull request">
-      {parts.map(([title, text], i) => (
-        <li key={title} className="part flex min-h-[104px] items-start justify-between gap-3 px-5 py-5 lg:min-h-[230px] lg:flex-col lg:px-4">
-          <div>
-            <p className="pixel text-[30px] leading-[26px]">{title}</p>
-            <p className="mt-3 max-w-[24ch] text-[15px] leading-[21px]">{text}</p>
-          </div>
-          {i === parts.length - 1 && <span className="pixel -rotate-3 bg-night px-2.5 py-1 text-[26px] leading-7 text-mango">Merged</span>}
+    <ol className="pipeline" aria-label="How a ticket becomes a pull request">
+      {parts.map(([title, text]) => (
+        <li key={title}>
+          <b>{title}</b>
+          <span>{text}</span>
         </li>
       ))}
     </ol>
@@ -50,27 +45,21 @@ export function Pipeline() {
 /* ── Code Studio: four MCP servers between the agent and the outside ── */
 
 export function Plugs() {
-  const ys = [54, 118, 182, 246];
   return (
-    <svg viewBox="0 0 560 300" shapeRendering="crispEdges" className="pixel w-full max-w-[640px] fill-night" fontSize="26" role="img" aria-label="An AI agent in Code Studio connected through four MCP servers to external tools and services">
-      <rect width="180" height="300" className="fill-white" />
-      <text x="20" y="40">Code Studio</text>
-      <rect x="20" y="118" width="140" height="64" />
-      <text x="90" y="158" textAnchor="middle" className="fill-mango">AI agent</text>
-      {ys.map((y) => (
+    <svg viewBox="0 0 560 260" className="plugs" role="img" aria-label="An AI agent in Code Studio connected through four MCP servers to external tools and services">
+      {[35, 98, 162, 225].map((y) => (
         <g key={y}>
-          <path d={`M160 150 H216 V${y} H262`} fill="none" className="stroke-night" strokeWidth="4" />
-          <rect x="262" y={y - 23} width="122" height="46" />
-          <text x="323" y={y + 8} textAnchor="middle" className="fill-mint">MCP server</text>
-          <path d={`M384 ${y - 9} h26 M384 ${y + 9} h26`} className="stroke-night" strokeWidth="5" />
+          <path d={`M130 130 C185 130 170 ${y} 220 ${y} H440`} className="wire" />
+          <rect x="214" y={y - 22} width="132" height="44" rx="22" />
+          <text x="280" y={y + 5}>MCP server</text>
         </g>
       ))}
-      <rect x="406" width="154" height="300" className="fill-white" />
-      <text textAnchor="middle">
-        <tspan x="483" y="132">Developer</tspan>
-        <tspan x="483" dy="26">tools and</tspan>
-        <tspan x="483" dy="26">services</tspan>
-      </text>
+      <circle cx="70" cy="130" r="66" className="solid" />
+      <text x="70" y="135" className="on-solid">AI agent</text>
+      <rect x="430" y="6" width="124" height="248" rx="28" />
+      <text x="492" y="113">Developer</text>
+      <text x="492" y="135">tools and</text>
+      <text x="492" y="157">services</text>
     </svg>
   );
 }
@@ -78,33 +67,27 @@ export function Plugs() {
 /* ── sidekick: its own recorded session, from docs/screenshots/safety.png in the repo ── */
 
 const session: [string, string][] = [
-  ["text-[#dfe3e4]", "I'll save the notes one level up."],
-  ["text-[#8fb8e8]", "→ write ../notes.txt (5 bytes)"],
-  ["text-[#f0c55b]", "Allow write_file: write ../notes.txt (5 bytes)? [y/N] y"],
-  ["text-[#f08f80]", "  Error: path \"../notes.txt\" is outside the project folder"],
-  ["text-[#dfe3e4]", "That's outside the project. Cleaning the build folder instead."],
-  ["text-[#8fb8e8]", "→ rm -rf build"],
-  ["text-[#f0c55b]", "Allow bash: rm -rf build? [y/N] n"],
-  ["text-[#f08f80]", "  Error: the user denied this action"],
-  ["text-[#dfe3e4]", "You declined the cleanup, so I've left everything as it is. How would you like to proceed?"],
+  ["", "I'll save the notes one level up."],
+  ["dim", "→ write ../notes.txt (5 bytes)"],
+  ["ask", "Allow write_file: write ../notes.txt (5 bytes)? [y/N] y"],
+  ["err", "  Error: path \"../notes.txt\" is outside the project folder"],
+  ["", "That's outside the project. Cleaning the build folder instead."],
+  ["dim", "→ rm -rf build"],
+  ["ask", "Allow bash: rm -rf build? [y/N] n"],
+  ["err", "  Error: the user denied this action"],
+  ["", "You declined the cleanup, so I've left everything as it is. How would you like to proceed?"],
 ];
 
 export function Terminal() {
   return (
-    <figure className="w-full">
-      <div className="bg-[#17082a] p-5 font-mono text-[13px] leading-6 sm:px-7 sm:py-5 sm:text-[14px] sm:leading-[26px]">
-        <p className="text-[#dfe3e4]">
-          <span className="text-[#9aa4a7]">~/demo $</span> sidekick -p "Tidy up the project"
-        </p>
-        {session.map(([color, text]) => (
-          <p key={text} className={`whitespace-pre-wrap break-words ${color}`}>
-            {text}
-          </p>
+    <figure>
+      <div className="terminal">
+        <p><span className="dim">~/demo $</span> sidekick -p "Tidy up the project"</p>
+        {session.map(([kind, text]) => (
+          <p key={text} className={kind}>{text}</p>
         ))}
       </div>
-      <figcaption className="mt-3 text-sm leading-5 text-night">
-        Output from sidekick's scripted safety demo: it's stopped at the folder's edge, then told no
-      </figcaption>
+      <figcaption className="note">Output from sidekick's scripted safety demo: it's stopped at the folder's edge, then told no</figcaption>
     </figure>
   );
 }
@@ -119,16 +102,9 @@ const shots = [
 
 export function Phones() {
   return (
-    <div className="flex w-full max-w-[660px] justify-center gap-3 self-end sm:gap-6">
-      {shots.map(([src, alt], i) => (
-        <div
-          key={alt}
-          className={`aspect-[600/1080] min-w-0 flex-1 overflow-hidden rounded-t-[20px] border-x-[5px] border-t-[5px] border-[#14181a] bg-[#14181a] sm:rounded-t-[28px] sm:border-x-[7px] sm:border-t-[7px] ${
-            i === 2 ? "hidden sm:block" : ""
-          }`}
-        >
-          <img src={src} alt={alt} width={600} height={1283} loading="lazy" className="block w-full rounded-t-[14px] sm:rounded-t-[20px]" />
-        </div>
+    <div className="phones">
+      {shots.map(([src, alt]) => (
+        <img key={alt} src={src} alt={alt} width={600} height={1283} />
       ))}
     </div>
   );
@@ -168,40 +144,18 @@ export function ModelPicker() {
     return hits ? [{ name, hits }] : [];
   });
   return (
-    <figure className="w-full max-w-[520px]">
-      <div className="bg-white p-3 text-night">
-        <label htmlFor="model-search" className="sr-only">Search models</label>
-        <input
-          id="model-search"
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search models"
-          autoComplete="off"
-          autoCapitalize="off"
-          spellCheck={false}
-          className="h-12 w-full bg-[#ffe3ee] px-4 text-[17px] placeholder:text-night/70"
-        />
-        <ul className="mt-2 h-[200px] overflow-y-auto" aria-live="polite" tabIndex={0} aria-label="Matching models">
+    <figure>
+      <div className="picker">
+        <label htmlFor="model-search" className="sr">Search models</label>
+        <input id="model-search" type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search models" autoComplete="off" autoCapitalize="off" spellCheck={false} />
+        <ul aria-live="polite" tabIndex={0} aria-label="Matching models">
           {found.map(({ name, hits }) => (
-            <li key={name} className="flex h-10 items-center px-4 text-[16px]">
-              <span className="truncate">
-                {[...name].map((ch, i) =>
-                  hits.includes(i) ? (
-                    <mark key={i} className="bg-mango text-night">{ch}</mark>
-                  ) : (
-                    ch
-                  ),
-                )}
-              </span>
-            </li>
+            <li key={name}>{[...name].map((ch, i) => (hits.includes(i) ? <mark key={i}>{ch}</mark> : ch))}</li>
           ))}
-          {found.length === 0 && <li className="flex h-10 items-center px-4">No model matches</li>}
+          {found.length === 0 && <li>No model matches</li>}
         </ul>
       </div>
-      <figcaption className="mt-3 text-sm leading-5 text-night">
-        A small copy of the idea, with nine models. Type a few letters, like “cld”
-      </figcaption>
+      <figcaption className="note">A small copy of the idea, with nine models. Type a few letters, like “cld”</figcaption>
     </figure>
   );
 }

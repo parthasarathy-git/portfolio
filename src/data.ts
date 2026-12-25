@@ -1,12 +1,12 @@
 // Edit this file to update the site. Claims come from the resume; sidekick's and Streak's come from their repos.
 export const profile = {
-  name: "Parthasarathy Venkidusamy M",
+  name: "Parthasarathy",
   role: "Software Engineer",
   focus: "AI agent systems and developer tools",
   location: "Chennai, India",
   phone: "+91 9786943349",
   intro:
-    "I build AI agents and developer tools in TypeScript. One of my agents picks up 30–40 QA tickets a day, writes the fixes and opens the pull requests.",
+    "I build AI agents and developer tools in TypeScript. One of my agents picks up 30\u2060–\u206040 QA tickets a day, writes the fixes and opens the pull requests.",
   email: "parthasarathyvenkidusamym@gmail.com",
   github: "https://github.com/parxtaa",
   linkedin: "https://www.linkedin.com/in/parthasarathyyy-m/",
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     status: "In production",
     shipped: true,
     summary:
-      "An AI developer platform: a Tauri desktop app, a CLI and a cloud agent. The ticket shows the pipeline I built for it.",
+      "An AI developer platform: a Tauri desktop app, a CLI and a cloud agent. I built its bug-fix pipeline.",
     built: [
       "The integrated terminal, which runs commands locally or through the cloud agent and streams the output live",
       "Custom agents, each with its own system prompt, tools and capabilities, and @\u2011mentions that attach project files to a prompt",
