@@ -44,12 +44,6 @@ export const bug = [
 ];
 export const ticket = sprite(["GGGG..GGGG", "GGGGGGGGGG", "GKKKKKKGGG", "GGGGGGGGGG", "GKKKKGGGGG", "GGGGGGGGGG", "GGGG..GGGG"]);
 
-/** Someone is watching from the office roof */
-export const watcher = {
-  perched: sprite(["...T...T...", "...TT.TT...", "...TTTTT...", "...WWTWW...", "...TTTTT...", "...tTTTt...", "..TTtttTT..", ".TTTtttTTT.", ".TTTtttTTT.", "TTTtttttTTT", "TTTtttttTTT", "TTTtt.ttTTT", "TTTtt.ttTTT", "TT.tt.tt.TT", "T..tt.tt..T"]),
-  gliding: sprite(["............T.T............", "............TTT............", "...TT.......WTW.......TT...", "TTTTTTTTT..TTTTT..TTTTTTTTT", ".TTTTTTTTTTTtttTTTTTTTTTTT.", "..TTTTTTTTTTtttTTTTTTTTTT..", "...TT.TTTTTTtttTTTTTT.TT...", "....T..TTT.TtttT.TTT..T....", "........T..tt.tt..T........", "...........t...t..........."]),
-};
-
 /* ── Scenery, in dim greys so the things you play with stand out ── */
 
 const R = (g, c, x, y, w, h) => ((g.fillStyle = c), g.fillRect(Math.round(x), Math.round(y), w, h));

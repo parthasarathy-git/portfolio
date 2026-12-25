@@ -3,6 +3,7 @@ import "./game.css";
 import { cards, html, profile, skillList, wholePage } from "./content.js";
 import { T, GROUND, LENGTH, FLAG, zones, gaps, ledges, blocks, bugs, tickets } from "./level.js";
 import * as art from "./art.js";
+import * as watcher from "./watcher.js";
 
 const $ = (s) => document.querySelector(s);
 const canvas = $("#stage");
@@ -21,8 +22,6 @@ const boxes = blocks.map(([x, what, label]) => ({ x: x * T, y: 7 * T, what, labe
 const crawlers = bugs.map(([a, b]) => ({ a: a * T, b: b * T, x: b * T, dir: -1, dead: 0 }));
 const stubs = tickets.map(([x, y]) => ({ x: x * T + 3, y: y * T, got: false }));
 const floats = [];
-// The watcher on the office roof: `at` is when you walked past him
-const watcher = { from: [1402, GROUND - 107], to: [1572, GROUND - 95], at: 0, glide: still ? 0 : 1.6, wait: 0.35, smoke: 1.1, gone: false };
 const bits = [];
 const keys = { left: false, right: false, jump: false };
 let titled = true, time = 0, cam = 0, won = false, flag = 0, atFlag = false, sound = true;
@@ -43,6 +42,18 @@ function note(...freqs) {
     v.gain.setValueAtTime(0.04, at); v.gain.exponentialRampToValueAtTime(0.001, at + 0.12);
     o.connect(v).connect(audio.destination); o.start(at); o.stop(at + 0.13);
   });
+}
+
+/** A rush of air: noise through a filter that sweeps down */
+function air(length, from, to) {
+  if (!sound || !audio) return;
+  const buffer = audio.createBuffer(1, audio.sampleRate * length, audio.sampleRate), data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  const n = audio.createBufferSource(), f = audio.createBiquadFilter(), v = audio.createGain(), at = audio.currentTime;
+  n.buffer = buffer; f.type = "bandpass"; f.Q.value = 0.8;
+  f.frequency.setValueAtTime(from, at); f.frequency.exponentialRampToValueAtTime(to, at + length);
+  v.gain.setValueAtTime(0.001, at); v.gain.exponentialRampToValueAtTime(0.16, at + length * 0.2); v.gain.exponentialRampToValueAtTime(0.001, at + length);
+  n.connect(f).connect(v).connect(audio.destination); n.start(at);
 }
 
 /* ── Panels ── */
@@ -147,9 +158,7 @@ function step(dt) {
   for (const s of stubs)
     if (!s.got && Math.abs(cx - s.x - 5) < 11 && Math.abs(me.y + 10 - s.y - 5) < 15) { s.got = true; note(660, 880); count(); }
 
-  // The watcher leaves once you pass under him
-  if (!watcher.at && me.x > watcher.from[0] - 16 && me.x < watcher.to[0]) { watcher.at = time; note(196, 147); }
-  if (watcher.at && !watcher.gone && time > watcher.at + watcher.glide + watcher.wait) { watcher.gone = true; note(98, 82); }
+  watcher.step(dt, time, me, () => air(0.9, 500, 160));
 
   // The flag
   const near = Math.abs(cx - FLAG * T) < 10;
@@ -173,30 +182,10 @@ function travel(id) {
   const z = zones.find((z) => z.id === id);
   Object.assign(me, { x: z.x * T, y: GROUND - me.h, vx: 0, vy: 0, hurt: 0, safe: z.x * T, face: 1 });
   cam = null;
-  Object.assign(watcher, { at: 0, gone: false });
+  watcher.reset();
 }
 
 /* ── Drawing ── */
-
-function drawWatcher() {
-  const { from, to, at, glide, wait, smoke, gone } = watcher;
-  const t = at ? time - at : 0, end = still ? from : to;
-  if (!gone) {
-    if (at && t < glide) {
-      // A hop off the edge, then one long sweep down to the next roof
-      const k = t / glide, e = k * k * (3 - 2 * k);
-      p.drawImage(art.watcher.gliding, Math.round(from[0] + (to[0] - from[0]) * e) - 13, Math.round(from[1] + (to[1] - from[1]) * e - Math.sin(k * Math.PI) * 20) - 14);
-    } else { const [x, y] = at ? end : from; p.drawImage(art.watcher.perched, x - 5, y - 15); }
-    return;
-  }
-  const s = (t - glide - wait) / smoke;
-  if (s > 1) return;
-  for (let i = 0; i < 11; i++) {
-    const a = i * 2.4, out = (4 + (i % 4) * 4) * Math.sqrt(s), r = (3 + (i % 3) * 2) * Math.min(1, s * 6) * (1 - s * s);
-    p.fillStyle = ["#7c7c81", "#56565c", "#b4b4b8"][i % 3];
-    p.beginPath(); p.arc(end[0] + Math.cos(a) * out * 1.5, end[1] - 7 + Math.sin(a) * out * 0.7 - s * 12, Math.max(0, r), 0, 7); p.fill();
-  }
-}
 
 let scale = 3, css = 1, W = 400, H = 224, mask;
 function resize() {
@@ -266,8 +255,10 @@ function draw() {
   if (near(219 * T, 60) || cam + W > 196 * T) art.lighthouse(p, 219 * T, GROUND, time, still);
   if (near(36 * T)) art.campus(p, 36.5 * T, GROUND);
   if (near(79 * T)) art.office(p, 80 * T, GROUND);
-  if (near(96 * T)) art.tower(p, 1542, GROUND);
-  if (near(watcher.from[0], 260)) drawWatcher();
+  // He leaves by dropping behind the tower
+  if (watcher.watcher.behind) watcher.draw(p);
+  if (near(107 * T)) art.tower(p, 1714, GROUND);
+  if (!watcher.watcher.behind) watcher.draw(p);
   for (const [x, h] of [[1, 70], [22, 58], [32, 76], [50, 64], [63, 72], [73, 60], [105, 74], [115, 56], [131, 72], [143, 60], [153, 78], [166, 64], [178, 76], [189, 58], [205, 72], [226, 66]]) near(x * T, 40) && !(titled && W < 300) && art.palm(p, x * T, GROUND, h);
   if (near(8 * T)) art.auto(p, 8.5 * T, GROUND);
 
@@ -438,4 +429,4 @@ addEventListener("resize", resize);
 Promise.all([DOTS, SANS].map((f) => document.fonts.load(f.replace("1px", "24px")))).finally(() => requestAnimationFrame((t) => { last = t; frame(t); }));
 
 // For the automated play-through
-window.game = { watcher, me, keys, press, boxes, stubs, crawlers, travel, get won() { return won; }, get audio() { return audio?.state; } };
+window.game = { watcher: watcher.watcher, me, keys, press, boxes, stubs, crawlers, travel, get won() { return won; }, get audio() { return audio?.state; } };
