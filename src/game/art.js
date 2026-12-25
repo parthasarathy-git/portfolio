@@ -44,6 +44,12 @@ export const bug = [
 ];
 export const ticket = sprite(["GGGG..GGGG", "GGGGGGGGGG", "GKKKKKKGGG", "GGGGGGGGGG", "GKKKKGGGGG", "GGGGGGGGGG", "GGGG..GGGG"]);
 
+/** Someone is watching from the office roof */
+export const watcher = {
+  perched: sprite(["...T...T...", "...TT.TT...", "...TTTTT...", "...WWTWW...", "...TTTTT...", "...tTTTt...", "..TTtttTT..", ".TTTtttTTT.", ".TTTtttTTT.", "TTTtttttTTT", "TTTtttttTTT", "TTTtt.ttTTT", "TTTtt.ttTTT", "TT.tt.tt.TT", "T..tt.tt..T"]),
+  gliding: sprite(["............T.T............", "............TTT............", "...TT.......WTW.......TT...", "TTTTTTTTT..TTTTT..TTTTTTTTT", ".TTTTTTTTTTTtttTTTTTTTTTTT.", "..TTTTTTTTTTtttTTTTTTTTTT..", "...TT.TTTTTTtttTTTTTT.TT...", "....T..TTT.TtttT.TTT..T....", "........T..tt.tt..T........", "...........t...t..........."]),
+};
+
 /* ── Scenery, in dim greys so the things you play with stand out ── */
 
 const R = (g, c, x, y, w, h) => ((g.fillStyle = c), g.fillRect(Math.round(x), Math.round(y), w, h));
@@ -71,6 +77,11 @@ export function office(g, x, base) {
   R(g, far, x, base - 104, 150, 104); R(g, mid, x, base - 107, 150, 4);
   for (let r = 0; r < 4; r++) for (let i = 0; i < 7; i++) R(g, (i * 7 + r * 5) % 4 ? mid : lit, x + 8 + i * 20, base - 96 + r * 20, 14, 11);
   R(g, "#000", x + 62, base - 18, 26, 18); R(g, lit, x + 74, base - 18, 2, 18);
+}
+/** A slim tower next to the office */
+export function tower(g, x, base) {
+  R(g, far, x, base - 92, 60, 92); R(g, mid, x - 2, base - 95, 64, 4); R(g, mid, x + 47, base - 116, 1, 21);
+  for (let r = 0; r < 5; r++) for (let i = 0; i < 4; i++) R(g, (i * 3 + r * 7) % 5 ? mid : lit, x + 6 + i * 13, base - 85 + r * 16, 8, 8);
 }
 export function lighthouse(g, x, base, time, still) {
   const top = base - 150, a = still ? -0.3 : Math.sin(time * 0.5) * 0.35 - 0.2;
