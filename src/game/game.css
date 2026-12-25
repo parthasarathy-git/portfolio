@@ -20,7 +20,7 @@ button.primary:hover { background: #d6d6d9; }
 #zones button:hover { background: var(--raise); }
 #zones button[aria-current="true"] { background: #fff; color: #000; }
 .zone-pick { display: none; }
-#sound svg { display: none; width: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#hud svg { display: none; flex: none; width: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #sound .mute, #sound.off .waves { display: none; }
 #sound.off .mute { display: inline; }
 /* Our own arrow: each browser puts its built-in one somewhere else */
@@ -31,7 +31,7 @@ button.primary:hover { background: #d6d6d9; }
   #zones { display: none; }
   .zone-pick { display: block; }
 }
-@media (max-width: 620px) { #hud .home, #hud .long { display: none; } #hud #sound { width: 44px; padding: 0; flex: none; } #hud #sound svg { display: block; } #hud button, #hud select { padding: 0 14px; font-size: 15px; } #count { font-size: 22px; } }
+@media (max-width: 620px) { #hud .long { display: none; } #hud > button, #hud > .button { width: 44px; padding: 0; flex: none; } #hud svg { display: block; } #hud button, #hud select { padding: 0 14px; font-size: 15px; } #count { font-size: 22px; } }
 .titled #hud > * { visibility: hidden; }
 
 #title { position: fixed; inset: 0; display: grid; align-content: center; justify-items: start; padding: 24px clamp(24px, 7vw, 112px) 22vh; }
@@ -49,7 +49,8 @@ body:not(.titled) #title { display: none; }
 #pad .jump { width: 116px; border-radius: 38px; background: #fff; color: #000; font-size: 18px; }
 #pad button.down { transform: scale(0.94); background: #7c7c81; }
 #pad svg { width: 30px; fill: none; stroke: currentColor; stroke-width: 2.4; }
-@media (max-width: 350px) { #hud { gap: 6px; } #hud #count { font-size: 18px; margin-right: 0; } #hud .zone-pick select { padding: 0 32px 0 14px; background-position: right 13px center; } #pad button { width: 68px; height: 68px; } #pad .jump { width: 100px; } }
+@media (max-width: 385px) { #hud { gap: 6px; } #hud #count { font-size: 18px; margin-right: 0; } #hud .zone-pick select { padding: 0 32px 0 14px; background-position: right 13px center; } }
+@media (max-width: 350px) { #hud #count { display: none; } #zones + .zone-pick { margin-right: auto; } #pad button { width: 68px; height: 68px; } #pad .jump { width: 100px; } }
 @media (pointer: coarse) { body:not(.titled) #pad { display: flex; } }
 
 #toast { position: fixed; left: 50%; top: 76px; transform: translate(-50%, -12px); width: max-content; max-width: min(620px, calc(100vw - 32px)); background: var(--raise); border-radius: 24px; padding: 14px 22px; opacity: 0; transition: opacity 240ms, transform 240ms; pointer-events: none; }

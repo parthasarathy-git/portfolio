@@ -284,8 +284,7 @@ function draw() {
   const fx = FLAG * T;
   if (near(fx)) {
     const fy = GROUND - 30 - Math.round(flag * 78);
-    box("#7c7c81", fx, GROUND - 112, 2, 112); box("#ffffff", fx - 1, GROUND - 116, 4, 4); box(won ? "#d71921" : "#34343a", fx + 2, fy, 46, 18);
-    say(won ? "Merged" : "Open", fx + 25, fy + 9 + 6 * css, 17);
+    box("#7c7c81", fx, GROUND - 112, 2, 112); box("#ffffff", fx - 1, GROUND - 116, 4, 4); for (let i = 0; i < 34; i++) box(won ? "#d71921" : "#7c7c81", fx + 2 + i, fy + (still ? 0 : Math.sin(time * 4 - i * 0.25) * 1.5), 1, 20);
   }
 
   for (const s of stubs) if (!s.got && near(s.x, 10)) p.drawImage(art.ticket, s.x, Math.round(s.y + (still ? 0 : Math.sin(time * 3 + s.x) * 1.5)));
