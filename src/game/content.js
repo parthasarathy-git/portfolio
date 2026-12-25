@@ -57,8 +57,9 @@ for (const p of projects) {
 
 export const skillList = skills;
 export const html = (c, id = "") => `<section class="entry"><h2${id && ` id="${id}"`}>${esc(c.title)}</h2>${c.sub ? `<p class="sub">${esc(c.sub)}</p>` : ""}${c.body}</section>`;
+const ids = (atWork) => projects.filter((p) => !!p.atWork === atWork).map((p) => p.id);
 export const wholePage = () =>
-  ["about", "job", "pipeline", "cost", "trainee", ...projects.map((p) => p.id)].map((k) => html(cards[k])).join("") +
+  ["about", "job", "pipeline", "cost", ...ids(true), "trainee", ...ids(false)].map((k) => html(cards[k])).join("") +
   html(entry("Skills", "", list(skills.map(([k, v]) => `${k}: ${v}`)))) +
   html(cards.education) +
   html({ ...cards.contact, sub: "" });

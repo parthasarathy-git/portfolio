@@ -33,6 +33,8 @@ export const experience = [
 ];
 
 export type Project = {
+  /** Work done for an employer: shown under the job, not with my own projects */
+  atWork?: boolean;
   id: "boldcreate" | "code-studio" | "sidekick" | "streak" | "continue";
   title: string;
   role: string;
@@ -48,6 +50,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "boldcreate",
+    atWork: true,
     title: "Boldcreate",
     role: "Software Engineer at Syncfusion",
     status: "In production",
@@ -63,6 +66,7 @@ export const projects: Project[] = [
   },
   {
     id: "code-studio",
+    atWork: true,
     title: "Syncfusion Code Studio",
     role: "Core developer at Syncfusion",
     status: "In production",

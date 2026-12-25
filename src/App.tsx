@@ -9,8 +9,10 @@ import { CostBars, ModelPicker, Phones, Pipeline, Plugs, Terminal } from "./visu
 const visuals = { boldcreate: Pipeline, "code-studio": Plugs, sidekick: Terminal, streak: Phones, continue: ModelPicker };
 const short: Record<string, string> = { "code-studio": "Code Studio", continue: "Open source" };
 
+const atWork = projects.filter((p) => p.atWork), own = projects.filter((p) => !p.atWork);
+
 type Screen = { title: string; body: ReactNode };
-const screens: Record<string, Screen> = {
+const screens = (go: (id: string) => void): Record<string, Screen> => ({
   experience: {
     title: "Experience",
     body: (
@@ -23,7 +25,19 @@ const screens: Record<string, Screen> = {
             </div>
             <div className="stack">
               {job.story.map((s) => <p key={s}>{s}</p>)}
-              {i === 0 && <CostBars />}
+              {i === 0 && (
+                <>
+                  <CostBars />
+                  <div className="products">
+                    {atWork.map((p) => (
+                      <button type="button" key={p.id} onClick={() => go(p.id)}>
+                        <span className="app"><Glyph name={p.id} /></span>
+                        <span><b>{p.title}</b><span className="meta">{p.id === "boldcreate" ? "The bug-fix pipeline and more" : "Four MCP servers and more"}</span></span>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
           </section>
         ))}
@@ -45,6 +59,7 @@ const screens: Record<string, Screen> = {
         body: (
           <>
             {p.id === "continue" && <h3 className="sub">{p.title}</h3>}
+            {p.atWork && <h3 className="sub">My work at {experience[0].company}</h3>}
             <p className="lead">{p.summary}</p>
             <Visual />
             <section className="split">
@@ -85,11 +100,11 @@ const screens: Record<string, Screen> = {
       </>
     ),
   },
-};
-const order = Object.keys(screens);
+});
+const order = ["experience", ...projects.map((p) => p.id), "skills", "contact"];
 const fromHash = () => {
   const id = location.hash.slice(1);
-  return id === "projects" ? "boldcreate" : id in screens ? id : null;
+  return id === "projects" ? own[0].id : order.includes(id) ? id : null;
 };
 
 /** Puts the open screen in the address, so Back closes it and it can be linked. Some embeds don't allow that. */
@@ -99,6 +114,8 @@ function address(how: "pushState" | "replaceState", to: string) {
 
 /* ── A screen grows out of the widget that was tapped, and shrinks back into it ── */
 
+/** Screens for work products close into the job they belong to */
+const widget = (id: string) => document.querySelector<HTMLElement>(`[data-open="${atWork.some((p) => p.id === id) ? "experience" : id}"]`);
 const ease = "cubic-bezier(0.3, 0, 0.1, 1)";
 
 function Panel({ id, onNext, onClose }: { id: string | null; onNext: (id: string) => void; onClose: () => void }) {
@@ -107,7 +124,7 @@ function Panel({ id, onNext, onClose }: { id: string | null; onNext: (id: string
   const first = useRef(true);
 
   const grow = (from: string, reverse: boolean) => {
-    const el = document.querySelector(`[data-open="${from}"]`);
+    const el = widget(from);
     const quick = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const r = el?.getBoundingClientRect();
     const round = el ? getComputedStyle(el).borderRadius : "28px";
@@ -133,14 +150,15 @@ function Panel({ id, onNext, onClose }: { id: string | null; onNext: (id: string
         if (!current) return;
         box.close();
         box.getAnimations({ subtree: true }).forEach((a) => a instanceof CSSAnimation || a.cancel());
-        document.querySelector<HTMLElement>(`[data-open="${shown}"]`)?.focus({ preventScroll: true });
+        widget(shown!)?.focus({ preventScroll: true });
       }, () => {});
     }
     first.current = false;
     return () => { current = false; };
   }, [id]);
 
-  const screen = shown ? screens[shown] : null;
+  const all = screens(onNext);
+  const screen = shown ? all[shown] : null;
   const next = shown ? order[order.indexOf(shown) + 1] : undefined;
   return (
     <dialog ref={ref} className="panel" aria-labelledby="panel-title" onCancel={(e) => { e.preventDefault(); onClose(); }}>
@@ -154,7 +172,7 @@ function Panel({ id, onNext, onClose }: { id: string | null; onNext: (id: string
           <article key={shown}>
             <h2 id="panel-title" className="dots">{screen.title}</h2>
             {screen.body}
-            {next && <button type="button" className="next" onClick={() => onNext(next)}><span>Next</span><b className="dots">{screens[next].title}</b></button>}
+            {next && <button type="button" className="next" onClick={() => onNext(next)}><span>Next</span><b className="dots">{all[next].title}</b></button>}
           </article>
         )}
       </div>
@@ -224,7 +242,7 @@ export default function App() {
         </a>
 
         <nav className="widget folder" aria-label="Projects" style={drift(3)}>
-          {projects.map((p) => (
+          {own.map((p) => (
             <a key={p.id} href={`#${p.id}`} onClick={show(p.id)}>
               <span className="app" data-open={p.id}><Glyph name={p.id} /></span>
               {short[p.id] ?? p.title}

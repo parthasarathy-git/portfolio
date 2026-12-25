@@ -58,9 +58,9 @@ a.widget:active, button.widget:active, .folder a:active .app { transform: scale(
 .job b { display: block; font-size: clamp(38px, calc(var(--u) * 0.3), 56px); line-height: 1.1; }
 .job .meta { display: block; }
 
-.folder { grid-area: folder; display: grid; grid-template-columns: repeat(3, 1fr); align-content: space-evenly; padding: 12px 10px; }
+.folder { grid-area: folder; display: grid; grid-template-columns: repeat(2, 1fr); align-content: space-evenly; padding: 12px 10px; }
 .folder a { display: grid; justify-items: center; gap: 8px; font-size: 14px; line-height: 18px; text-align: center; border-radius: 20px; }
-.app { --g: 46%; display: grid; place-items: center; width: calc(var(--u) * 0.82); max-width: 104px; aspect-ratio: 1; border-radius: 50%; background: var(--raise); transition: background-color 200ms, color 200ms, transform 300ms var(--ease); }
+.app { --g: 46%; display: grid; place-items: center; width: calc(var(--u) * 0.9); max-width: 120px; aspect-ratio: 1; border-radius: 50%; background: var(--raise); transition: background-color 200ms, color 200ms, transform 300ms var(--ease); }
 .folder a:hover .app { background: var(--ink); color: var(--bg); }
 
 .play { grid-area: play; position: relative; background: #fff; color: #000; }
@@ -86,7 +86,7 @@ a.widget:active, button.widget:active, .folder a:active .app { transform: scale(
   .round { --g: 26%; gap: 10px; font-size: 15px; }
   .job { padding: calc(var(--u) * 0.11) calc(var(--u) * 0.13); }
   .job b { font-size: calc(var(--u) * 0.28); }
-  .app { width: calc(var(--u) * 0.56); }
+  .app { width: calc(var(--u) * 0.62); max-width: none; }
 }
 
 /* ── A screen ── */
@@ -122,6 +122,14 @@ figcaption { font-size: 18px; line-height: 29px; }
 .next { display: grid; gap: 4px; justify-items: start; border-radius: 28px; background: var(--raise); padding: 24px 28px; text-align: left; transition: background-color 200ms, color 200ms; }
 .next span { color: var(--dim); } .next b { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; }
 .next:hover { background: var(--ink); color: var(--bg); } .next:hover span { color: inherit; }
+
+.products { display: grid; gap: 12px; margin-top: 12px; }
+@media (min-width: 620px) { .products { grid-template-columns: 1fr 1fr; } }
+.products button { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 28px; background: var(--raise); text-align: left; transition: background-color 200ms, color 200ms; }
+.products .app { width: 56px; flex: none; background: var(--card); color: var(--ink); }
+.products b { display: block; font-weight: 600; line-height: 24px; }
+.products .meta { font-size: 15px; line-height: 22px; }
+.products button:hover { background: var(--ink); color: var(--bg); } .products button:hover .meta { color: inherit; }
 
 .cost { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 20px; font-size: 16px; }
 .cost i { height: 36px; width: round(down, 100%, 12px); background: radial-gradient(circle, var(--dim) 3.6px, transparent 4.2px) 0 0 / 12px 12px; }

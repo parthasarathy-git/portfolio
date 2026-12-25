@@ -7,7 +7,7 @@ export const zones = [
   { id: "start", name: "Start", x: 3 },
   { id: "college", name: "College", x: 34 },
   { id: "syncfusion", name: "Syncfusion", x: 72 },
-  { id: "projects", name: "Projects", x: 107 },
+  { id: "projects", name: "Projects", x: 131 },
   { id: "skills", name: "Skills", x: 167 },
   { id: "contact", name: "Contact", x: 203 },
 ];
@@ -37,7 +37,7 @@ export const blocks = [
   [196, 5, "DevOps"],
 ];
 
-export const bugs = [[54, 62], [81, 88], [92, 101], [127, 133], [149, 154], [164, 169]];
+export const bugs = [[54, 62], [81, 88], [92, 101], [122, 128], [149, 154], [164, 169]];
 
 const row = (y, ...xs) => xs.map((x) => [x, y]);
 export const tickets = [

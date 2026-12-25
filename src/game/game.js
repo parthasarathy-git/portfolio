@@ -133,7 +133,8 @@ function step(dt) {
     if (Math.abs(cx - (c.x + 7)) < 11 && me.y + me.h > GROUND - 10 && me.y < GROUND) {
       if (me.vy > 0 || feet < GROUND - 5) {
         c.dead = time; me.vy = -220; me.y = GROUND - 10 - me.h; note(220, 440, 660);
-        floats.push({ x: c.x + 7, y: GROUND - 16, text: "Merged", at: time });
+        floats.push({ x: c.x + 7, y: GROUND - 16, at: time });
+        if (!still) for (let i = 0; i < 10; i++) bits.push({ x: c.x + 7, y: GROUND - 6, vx: (i - 4.5) * 22, vy: -70 - (i % 3) * 35, c: i % 2 ? "#ffffff" : "#d71921" });
       } else if (!me.hurt) {
         me.hurt = 1.2; me.vx = cx < c.x + 7 ? -150 : 150; me.vy = -150; note(140, 120);
       }
@@ -251,13 +252,13 @@ function draw() {
     big(profile.name, "Software engineer, AI agents and developer tools", 4 * T);
     big("College", education.period, 36 * T);
     big("Syncfusion", experience[0].period, 73 * T);
-    big("Projects", "Two at work, two of my own, one open source", 107 * T);
+    big("Projects", "Two of my own, one open source", 131 * T);
     big("Skills", "Each block is a set of tools", 168 * T);
     big("Contact", "Raise the flag", 203 * T);
     if (near(17 * T)) sign(20.4 * T, touch ? ["Hold the arrows to run", "Tap Jump under a", "white block"] : ["Arrow keys to run", "Space to jump", "Hit white blocks", "from below"]);
   }
   if (near(60 * T)) sign(64.4 * T, ["Mind the gap"]);
-  if (near(75 * T)) sign(75 * T, ["Bugs ahead", "Stomp one to", "merge a fix"]);
+  if (near(75 * T)) sign(75 * T, ["Bugs ahead", "Jump on them", "to squash them"]);
 
   // Ground: a bright edge over scattered dots
   const edges = [0, ...gaps.flat(), LENGTH + 40];
@@ -305,7 +306,7 @@ function draw() {
     p.save(); p.translate(Math.round(me.x + me.w / 2), Math.round(me.y)); p.scale(me.face, 1); p.drawImage(s, -6, 0); p.restore();
   }
 
-  for (const f of floats) { const a = time - f.at; if (a < 1.4) say("Merged", f.x, f.y - Math.min(18, a * 60), 16, { plate: "#fff", color: "#000" }); }
+  for (const f of floats) { const a = time - f.at; if (a < 1.4) say("Squashed", f.x, f.y - 14 - Math.min(18, a * 60), 16); }
   for (const b of bits) if (b.y < GROUND + 60) box(b.c, b.x, b.y, 3, 3);
 
   // Down onto the screen: the world as dots, then the words
@@ -368,7 +369,7 @@ document.querySelectorAll("#pad button").forEach((b) => {
 });
 
 $("#title h1").textContent = profile.name;
-$("#pitch").textContent = "I build AI agents and developer tools. Run through my work, stomp a few bugs, and open the white blocks.";
+$("#pitch").textContent = "I build AI agents and developer tools. Run through my work, squash a few bugs, and open the white blocks.";
 $("#help").textContent = touch ? "Run and jump with the on-screen buttons" : "Arrow keys to run, Space to jump";
 for (const z of zones) {
   const b = Object.assign(document.createElement("button"), { type: "button", textContent: z.name });
