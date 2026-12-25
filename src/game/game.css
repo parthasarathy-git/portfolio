@@ -20,12 +20,15 @@ button.primary:hover { background: #d6d6d9; }
 #zones button:hover { background: var(--raise); }
 #zones button[aria-current="true"] { background: #fff; color: #000; }
 .zone-pick { display: none; }
+/* Our own arrow: each browser puts its built-in one somewhere else */
+#hud .zone-pick select { appearance: none; -webkit-appearance: none; padding: 0 42px 0 18px; text-align: left; background: var(--raise) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") right 18px center / 12px 12px no-repeat; }
+#hud .zone-pick select:hover { background-color: #44444a; }
 #count { margin: 0 8px 0 auto; font: 900 24px/44px var(--dots); white-space: nowrap; }
 @media (max-width: 1140px) {
   #zones { display: none; }
   .zone-pick { display: block; }
 }
-@media (max-width: 620px) { #sound, #hud .home, #hud .long { display: none; } #hud button, #hud select { padding: 0 14px; font-size: 15px; } .zone-pick select { max-width: 140px; } #count { font-size: 22px; } }
+@media (max-width: 620px) { #sound, #hud .home, #hud .long { display: none; } #hud button, #hud select { padding: 0 14px; font-size: 15px; } #count { font-size: 22px; } }
 .titled #hud > * { visibility: hidden; }
 
 #title { position: fixed; inset: 0; display: grid; align-content: center; justify-items: start; padding: 24px clamp(24px, 7vw, 112px) 22vh; }
