@@ -23,16 +23,18 @@ const stubs = tickets.map(([x, y]) => ({ x: x * T + 3, y: y * T, got: false }));
 const floats = [];
 const bits = [];
 const keys = { left: false, right: false, jump: false };
-let titled = true, time = 0, cam = 0, won = false, flag = 0, atFlag = false, sound = false;
+let titled = true, time = 0, cam = 0, won = false, flag = 0, atFlag = false, sound = true;
+try { sound = localStorage.getItem("sound") !== "off"; } catch { /* private window */ }
 
 const paused = () => titled || $("#card").open || $("#page").open;
 
-/* ── Sound: short square-wave notes, off until asked for ── */
+/* ── Sound: short square-wave notes. Browsers keep it silent until the first tap, which is Play ── */
 
 let audio;
 function note(...freqs) {
   if (!sound) return;
   audio ??= new AudioContext();
+  if (audio.state === "suspended") audio.resume();
   freqs.forEach((f, i) => {
     const o = audio.createOscillator(), v = audio.createGain(), at = audio.currentTime + i * 0.07;
     o.type = "square"; o.frequency.value = f;
@@ -383,11 +385,18 @@ for (const z of zones) {
   $("#zone-pick").append(new Option(z.name, z.id));
 }
 $("#zone-pick").onchange = (e) => { travel(e.target.value); e.target.blur(); };
-$("#play").onclick = () => { titled = false; document.body.classList.remove("titled"); cam = null; $("#play").blur(); };
+$("#play").onclick = () => { titled = false; document.body.classList.remove("titled"); cam = null; $("#play").blur(); note(392, 523, 659); };
 document.querySelectorAll(".read").forEach((b) => (b.onclick = openPage));
+function showSound() {
+  $("#sound .long").textContent = sound ? "Sound on" : "Sound off";
+  $("#sound").setAttribute("aria-label", sound ? "Sound on" : "Sound off");
+  $("#sound").classList.toggle("off", !sound);
+}
 $("#sound").onclick = (e) => {
-  sound = !sound; e.currentTarget.textContent = sound ? "Sound on" : "Sound off"; e.currentTarget.setAttribute("aria-pressed", sound); e.currentTarget.blur(); note(523, 784);
+  sound = !sound; e.currentTarget.blur(); showSound(); note(523, 784);
+  try { localStorage.setItem("sound", sound ? "on" : "off"); } catch { /* private window */ }
 };
+showSound();
 document.querySelectorAll("dialog").forEach((d) => {
   d.querySelector(".close").onclick = () => d.close();
   d.addEventListener("click", (e) => e.target === d && d.close());
@@ -401,4 +410,4 @@ addEventListener("resize", resize);
 Promise.all([DOTS, SANS].map((f) => document.fonts.load(f.replace("1px", "24px")))).finally(() => requestAnimationFrame((t) => { last = t; frame(t); }));
 
 // For the automated play-through
-window.game = { me, keys, press, boxes, stubs, crawlers, travel, get won() { return won; } };
+window.game = { me, keys, press, boxes, stubs, crawlers, travel, get won() { return won; }, get audio() { return audio?.state; } };
