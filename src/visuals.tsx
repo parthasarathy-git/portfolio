@@ -1,39 +1,7 @@
 import { useState } from "react";
-import { board } from "./data";
 import today from "./assets/streak-today.webp";
 import detail from "./assets/streak-detail.webp";
 import quit from "./assets/streak-quit.webp";
-
-/* ── Hero: one day of the bug-fix pipeline as a tower. Each window is a QA ticket; merged ones are lit ── */
-
-const merged = board.tickets - board.open.length;
-
-export function Tower() {
-  return (
-    <figure className="tower lg:self-end">
-      <div
-        role="img"
-        aria-label={`A tower with ${board.tickets} windows, one per ticket: ${merged} lit for merged, ${board.open.length} dark for still open`}
-        className="grid grid-cols-7 gap-2 lg:grid-cols-5 lg:gap-3"
-      >
-        {Array.from({ length: board.tickets }, (_, i) => (
-          <span
-            key={i}
-            aria-hidden="true"
-            className={`pixel window ${board.open.includes(i + 1) ? "" : "lit"}`}
-            style={{ animationDelay: `${300 + ((i * 17) % 35) * 30}ms` }}
-          >
-            {i + 1}
-          </span>
-        ))}
-      </div>
-      <figcaption className="mt-5 text-[15px] leading-[22px]">
-        <span className="pixel block text-[28px] leading-7 text-mango">{merged} of {board.tickets} lights on</span>
-        Each window is a QA ticket. Lit ones were merged the same day with no reviewer changes. A typical day, illustrated
-      </figcaption>
-    </figure>
-  );
-}
 
 /* ── Experience: LLM cost before and after, drawn to scale ── */
 

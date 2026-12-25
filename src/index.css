@@ -14,7 +14,7 @@ a:focus-visible, summary:focus-visible, input:focus-visible, ul:focus-visible { 
   /* The game's lettering */
   .pixel { font-family: "Jersey 10", "Archivo Variable", sans-serif; font-weight: 400; }
   .name { @apply pixel; font-size: min(16.2vw, 130px); line-height: 0.8; }
-  @media (min-width: 1024px) { .name { font-size: min(10.4vw, 156px); } }
+  @media (min-width: 1024px) { .name { font-size: min(14vw, 208px); } }
 
   /* Corners cut in one step, like the game's blocks */
   .notch, .picture {
@@ -24,16 +24,6 @@ a:focus-visible, summary:focus-visible, input:focus-visible, ul:focus-visible { 
   .picture { @apply flex items-center justify-center text-night; --n: 12px; background: var(--c); padding: 24px 16px; }
   .picture:has(img) { padding-bottom: 0; }
   @media (min-width: 640px) { .picture { min-height: 440px; padding: 36px; } }
-
-  .tower { @apply relative -mx-6 bg-plum px-6 pb-8 pt-6 text-white sm:-mx-10 sm:px-10 lg:mx-0 lg:px-7; }
-  @media (min-width: 1024px) {
-    /* Roof and mast */
-    .tower::before { content: ""; position: absolute; left: 24px; right: 24px; top: -18px; height: 18px; background: #4b1660; }
-    .tower::after { content: ""; position: absolute; left: calc(50% - 3px); top: -66px; width: 6px; height: 48px; background: linear-gradient(#ff4f6d 6px, #4b1660 6px); }
-  }
-  .window { @apply flex items-end justify-end pb-0.5 pr-1.5; height: 42px; font-size: 20px; line-height: 1; background: #2b0b3f; color: #c9a2d8; }
-  .window.lit { background: #ffc83d; color: #2b0b3f; animation: light 1ms backwards; }
-  @media (min-width: 1024px) { .window { height: 48px; } }
 
   /* One part of the long ticket: notched where it tears from the next */
   .part {
@@ -57,12 +47,10 @@ a:focus-visible, summary:focus-visible, input:focus-visible, ul:focus-visible { 
   .life.back { animation-direction: reverse; animation-delay: -30s; }
 }
 
-@keyframes light { from { background: #2b0b3f; color: #c9a2d8; } }
 @keyframes swim { from { transform: translateX(-12vw); } to { transform: translateX(108vw); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .window.lit { animation: none; }
   .life, .life.back { animation: none; left: 12%; }
   .life.back { left: 74%; }
 }

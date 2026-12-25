@@ -1,4 +1,4 @@
-// What the blocks say. Facts come from src/data.ts, the same file the ticket-board site uses.
+// What the blocks say. Facts come from src/data.ts, the same file the site uses.
 import { profile, experience, projects, skills, education } from "../data";
 import today from "../assets/streak-today.webp";
 import detail from "../assets/streak-detail.webp";

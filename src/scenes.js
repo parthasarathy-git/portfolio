@@ -37,11 +37,8 @@ function skyline(g, w, base, color, light, seed, lo, hi) {
 
 export function sky(g, w, h) {
   dither(g, ["#ff6f91", "#ff7c8e", "#ff8a8a", "#ff9a84", "#ffab7d", "#ffbd74", "#ffd06b"], 0, h, w);
-  disc(g, "#fff0b3", w * 0.56, h * 0.7, Math.min(42, w * 0.22));
-  if (w > 300) { cloud(g, w * 0.86, h * 0.3, 1); cloud(g, w * 0.6, h * 0.5, 1); }
-  city(g, w, h);
-}
-export function city(g, w, h) {
+  disc(g, "#fff0b3", w * 0.76, h * 0.7, Math.min(46, w * 0.2));
+  if (w > 300) { cloud(g, w * 0.86, h * 0.3, 1); cloud(g, w * 0.6, h * 0.62, 1); }
   skyline(g, w, h, "#c04a86", "", 11, 22, 46);
   skyline(g, w, h, "#7d2a7a", "", 29, 14, 34);
   skyline(g, w, h, "#4b1660", "#ffc83d", 5, 8, 24);

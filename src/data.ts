@@ -13,9 +13,6 @@ export const profile = {
   resume: "./Parthasarathy_Venkidusamy.pdf",
 };
 
-// One day of the pipeline, drawn on the hero board. 35 is the middle of 30–40 a day; 28 of 35 is 80%.
-export const board = { tickets: 35, open: [4, 9, 17, 18, 26, 31, 33] };
-
 export const experience = [
   {
     title: "Software Engineer",
@@ -23,7 +20,7 @@ export const experience = [
     period: "December 2024 to present",
     place: "Chennai, India",
     story: [
-      "I work on two developer products: Boldcreate, an AI developer platform, and Code Studio, an editor based on VS Code. My bug-fix pipeline takes QA tickets from report to pull request, which frees developers to ship features.",
+      "I work on two developer products: Boldcreate, an AI developer platform, and Code Studio, an editor based on VS Code. My bug-fix pipeline takes QA tickets from report to pull request. About 80% of those pull requests are merged the same day without reviewer changes, which frees developers to ship features.",
       "I also led internal sessions on Spec-Driven Development, introducing OpenSpec and Spec Kit to engineering teams.",
     ],
   },

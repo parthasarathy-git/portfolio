@@ -1,7 +1,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { profile, experience, projects, skills, education, type Project } from "./data";
-import { CostBars, ModelPicker, Phones, Pipeline, Plugs, Terminal, Tower } from "./visuals";
-import { art, beach, blend, city, reef, sky, type Draw } from "./scenes";
+import { CostBars, ModelPicker, Phones, Pipeline, Plugs, Terminal } from "./visuals";
+import { art, beach, blend, reef, sky, type Draw } from "./scenes";
 
 const nav = [
   ["experience", "Experience"],
@@ -162,8 +162,7 @@ export default function App() {
         {/* Dawn over the city */}
         <div className="relative bg-[#ff8a8a] text-night">
           <Scene draw={sky} className="absolute inset-0 h-full" />
-          <div className={`${wrap} grid grid-cols-[minmax(0,1fr)] gap-x-12 lg:min-h-[calc(100svh-56px)] lg:grid-cols-[minmax(0,1fr)_340px]`}>
-            <div className="pt-12 lg:pb-52 lg:pt-[max(3rem,9svh)]">
+          <div className={`${wrap} pb-44 pt-12 lg:min-h-[calc(100svh-56px)] lg:pb-52 lg:pt-[max(3rem,8svh)]`}>
               <h1 className="name">{profile.name.replace(/ (\S+)$/, "\u00a0$1")}</h1>
               <p className="mt-8 max-w-[35rem] text-[20px] font-medium leading-[30px] lg:text-[23px] lg:leading-[34px]">{profile.intro}</p>
               <p className="mt-4 text-[17px] leading-[26px]">
@@ -175,11 +174,6 @@ export default function App() {
                 <a href={`mailto:${profile.email}`} className={`${button} bg-white`}>Email me</a>
                 <a href={profile.resume} target="_blank" rel="noreferrer" className={`${button} bg-white`}>Resume</a>
               </div>
-            </div>
-            <div className="lg:contents">
-              <Scene draw={city} className="relative -mx-6 -mb-px mt-4 h-28 !w-[calc(100%+3rem)] sm:-mx-10 sm:!w-[calc(100%+5rem)] lg:hidden" />
-              <Tower />
-            </div>
           </div>
         </div>
 
