@@ -180,6 +180,17 @@ function Panel({ id, onNext, onClose }: { id: string | null; onNext: (id: string
   );
 }
 
+/* ── Theme: the device's, unless you tapped the button ── */
+
+type Theme = "dark" | "light";
+const system = matchMedia("(prefers-color-scheme: dark)");
+const device = (): Theme => (system.matches ? "dark" : "light");
+// index.html reads the same key before the first paint
+const picked = () => { try { return localStorage.getItem("theme-pick") as Theme | null; } catch { return null; } };
+const pick = (theme: Theme | null) => {
+  try { if (theme) localStorage.setItem("theme-pick", theme); else localStorage.removeItem("theme-pick"); } catch { /* private window */ }
+};
+
 /* ── Home ── */
 
 /** Each widget drifts at its own pace, so the grid never moves as one block */
@@ -187,9 +198,7 @@ const drift = (i: number) => ({ "--d": `${6 + ((i * 1.7) % 4)}s`, "--w": `${-i *
 
 export default function App() {
   const [open, setOpen] = useState<string | null>(fromHash);
-  const [dark, setDark] = useState(() => {
-    try { return localStorage.getItem("theme") !== "light"; } catch { return true; }
-  });
+  const [dark, setDark] = useState(() => (picked() ?? device()) === "dark");
   const pushed = useRef(false);
 
   useEffect(() => {
@@ -200,8 +209,18 @@ export default function App() {
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#000000" : "#e6e6e4");
-    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch { /* private window */ }
   }, [dark]);
+  useEffect(() => {
+    // The device changed its theme: follow it, and let go of any earlier pick
+    const follow = () => { pick(null); setDark(device() === "dark"); };
+    system.addEventListener("change", follow);
+    return () => system.removeEventListener("change", follow);
+  }, []);
+  const flip = () => {
+    const theme = dark ? "light" : "dark";
+    pick(theme === device() ? null : theme);
+    setDark(!dark);
+  };
 
   const show = (id: string) => (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -259,7 +278,7 @@ export default function App() {
         {round("skills", 5, "skills", "Skills", { href: "#skills", onClick: show("skills") })}
         {round("resume", 6, "resume", "Resume", { href: profile.resume, target: "_blank" })}
         {round("contact", 7, "contact", "Contact", { href: "#contact", onClick: show("contact") })}
-        {round("theme", 8, "theme", dark ? "Light" : "Dark", { onClick: () => setDark(!dark) })}
+        {round("theme", 8, "theme", dark ? "Light" : "Dark", { onClick: flip })}
       </main>
       <Panel id={open} onNext={next} onClose={close} />
     </>

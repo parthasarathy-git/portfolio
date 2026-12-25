@@ -6,6 +6,11 @@
     <title>Parthasarathy, Software Engineer</title>
     <meta name="description" content="Portfolio of Parthasarathy, a software engineer building AI agent systems and developer tools in TypeScript." />
     <meta name="theme-color" content="#000000" />
+    <script>
+      // Set the theme before anything is drawn, so a light page never flashes black
+      try { var pick = localStorage.getItem("theme-pick"); localStorage.removeItem("theme"); } catch (e) {}
+      document.documentElement.dataset.theme = pick || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
     <link rel="icon" type="image/svg+xml" href="./icon-dots.svg" />
     <link rel="apple-touch-icon" href="./icon-dots-180.png" />
   </head>
