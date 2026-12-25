@@ -25,7 +25,7 @@ button.primary:hover { background: #d6d6d9; }
   #zones { display: none; }
   .zone-pick { display: block; }
 }
-@media (max-width: 620px) { #sound, #hud .home { display: none; } #hud button, #hud select { padding: 0 14px; font-size: 15px; } .zone-pick select { max-width: 116px; } #count { font-size: 17px; margin-right: 0; } }
+@media (max-width: 620px) { #sound, #hud .home, #hud .long { display: none; } #hud button, #hud select { padding: 0 14px; font-size: 15px; } .zone-pick select { max-width: 140px; } #count { font-size: 22px; } }
 .titled #hud > * { visibility: hidden; }
 
 #title { position: fixed; inset: 0; display: grid; align-content: center; justify-items: start; padding: 24px clamp(24px, 7vw, 112px) 22vh; }
@@ -43,6 +43,7 @@ body:not(.titled) #title { display: none; }
 #pad .jump { width: 116px; border-radius: 38px; background: #fff; color: #000; font-size: 18px; }
 #pad button.down { transform: scale(0.94); background: #7c7c81; }
 #pad svg { width: 30px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+@media (max-width: 350px) { #pad button { width: 68px; height: 68px; } #pad .jump { width: 100px; } }
 @media (pointer: coarse) { body:not(.titled) #pad { display: flex; } }
 
 #toast { position: fixed; left: 50%; top: 76px; transform: translate(-50%, -12px); width: max-content; max-width: min(620px, calc(100vw - 32px)); background: var(--raise); border-radius: 24px; padding: 14px 22px; opacity: 0; transition: opacity 240ms, transform 240ms; pointer-events: none; }

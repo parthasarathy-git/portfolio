@@ -69,7 +69,7 @@ function toast(title, text) {
   toastOff = setTimeout(() => t.classList.remove("on"), 5000);
 }
 function count() {
-  $("#count").textContent = `${stubs.filter((s) => s.got).length}/${stubs.length} tickets`;
+  $("#count").innerHTML = `${stubs.filter((s) => s.got).length}/${stubs.length}<span class="long">&nbsp;tickets</span>`;
 }
 
 /* ── Rules ── */
@@ -243,13 +243,17 @@ function draw() {
   // Names of the places, up in the sky
   const wide = innerWidth > 620;
   if (!titled) {
-    const big = (s, sub, x) => {
+    const roomy = innerWidth > 1000;
+    // On a phone or tablet, names start at the left edge of the view you get when you jump to that place
+    const size = Math.min(wide ? 88 : 46, (innerWidth - 32) / 7.9);
+    const big = (s, sub, at) => {
+      const x = roomy ? at : Math.max(0, zones.findLast((z) => z.x * T <= at).x * T - W * 0.4) + 16 * css;
       if (!near(x - 100, 500)) return;
       const y = -lift + (wide ? 150 : 116) * css;
-      say(s, x, y, wide ? 88 : 46, { font: DOTS, align: "left" });
+      say(s, x, y, size, { font: DOTS, align: "left" });
       say(sub, x, y + (wide ? 42 : 26) * css, wide ? 18 : 14, { color: "#b4b4b8", align: "left" });
     };
-    big(profile.name, "Software engineer, AI agents and developer tools", 4 * T);
+    big(profile.name, wide ? "Software engineer, AI agents and developer tools" : "AI agents and developer tools", 4 * T);
     big("College", education.period, 36 * T);
     big("Syncfusion", experience[0].period, 73 * T);
     big("Projects", "Two of my own, one open source", 131 * T);
