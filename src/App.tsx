@@ -7,7 +7,7 @@ import { CostBars, ModelPicker, Phones, Pipeline, Plugs, Terminal } from "./visu
 /* ── The screens a widget can open, in reading order ── */
 
 const visuals = { boldcreate: Pipeline, "code-studio": Plugs, sidekick: Terminal, streak: Phones, continue: ModelPicker };
-const short: Record<string, string> = { "code-studio": "Code Studio", continue: "OpenRouter" };
+const short: Record<string, string> = { "code-studio": "Code Studio", continue: "Open source" };
 
 type Screen = { title: string; body: ReactNode };
 const screens: Record<string, Screen> = {
@@ -41,9 +41,10 @@ const screens: Record<string, Screen> = {
     projects.map((p) => {
       const Visual = visuals[p.id];
       return [p.id, {
-        title: short[p.id] ?? p.title,
+        title: p.id === "continue" ? "Open source contributions" : (short[p.id] ?? p.title),
         body: (
           <>
+            {p.id === "continue" && <h3 className="sub">{p.title}</h3>}
             <p className="lead">{p.summary}</p>
             <Visual />
             <section className="split">

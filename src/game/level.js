@@ -28,7 +28,7 @@ export const blocks = [
   [125, "code-studio", "Code Studio"],
   [135, "sidekick", "sidekick"],
   [145, "streak", "Streak"],
-  [156, "continue", "Continue"],
+  [156, "continue", "Open source"],
   [171, 0, "Languages"],
   [176, 1, "AI and LLMs"],
   [181, 2, "Frontend"],
